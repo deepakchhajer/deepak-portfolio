@@ -1,0 +1,531 @@
+{
+  "project": "Ranger Gaming",
+  "period": "2023–2025",
+  "images": [
+    {
+      "contact_sheet_number": 52,
+      "original_filename": "4 star video new.jpg",
+      "original_copy_filename": "genshin-four-star-character-review-original.jpg",
+      "webp_filename": "genshin-four-star-character-review.webp",
+      "category": "Guides & tutorials",
+      "category_key": "guides",
+      "title": "Genshin Four Star Character Review",
+      "alt": "Genshin Impact four-star character review thumbnail with a character selection layout.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-four-star-character-review.webp"
+    },
+    {
+      "contact_sheet_number": 58,
+      "original_filename": "4.5 sa.jpg",
+      "original_copy_filename": "genshin-45-spiral-abyss-lineup-original.jpg",
+      "webp_filename": "genshin-45-spiral-abyss-lineup.webp",
+      "category": "Character builds & event content",
+      "category_key": "builds",
+      "title": "Genshin 45 Spiral Abyss Lineup",
+      "alt": "Genshin Impact version 4.5 Spiral Abyss lineup thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 2880,
+      "original_height": 1620,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-45-spiral-abyss-lineup.webp"
+    },
+    {
+      "contact_sheet_number": 74,
+      "original_filename": "5.2 ke viewers pull copy.jpg",
+      "original_copy_filename": "genshin-52-viewer-pulls-original.jpg",
+      "webp_filename": "genshin-52-viewer-pulls.webp",
+      "category": "Character pulls & livestreams",
+      "category_key": "pulls",
+      "title": "Genshin 52 Viewer Pulls",
+      "alt": "Genshin Impact version 5.2 viewer-pull livestream thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-52-viewer-pulls.webp"
+    },
+    {
+      "contact_sheet_number": 93,
+      "original_filename": "5.7 viewers pull copy.jpg",
+      "original_copy_filename": "genshin-57-viewer-summons-original.jpg",
+      "webp_filename": "genshin-57-viewer-summons.webp",
+      "category": "Character pulls & livestreams",
+      "category_key": "pulls",
+      "title": "Genshin 57 Viewer Summons",
+      "alt": "Genshin Impact version 5.7 viewer-summons thumbnail featuring the channel host.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-57-viewer-summons.webp"
+    },
+    {
+      "contact_sheet_number": 117,
+      "original_filename": "account fixing 13 june midcap.jpg",
+      "original_copy_filename": "genshin-account-fixing-midcap-original.jpg",
+      "webp_filename": "genshin-account-fixing-midcap.webp",
+      "category": "Account reviews & fixes",
+      "category_key": "accounts",
+      "title": "Genshin Account Fixing Midcap",
+      "alt": "Genshin Impact account-fixing thumbnail with a character and account details.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-account-fixing-midcap.webp"
+    },
+    {
+      "contact_sheet_number": 120,
+      "original_filename": "account fixing 24 march 26.jpg",
+      "original_copy_filename": "genshin-account-fix-before-after-original.jpg",
+      "webp_filename": "genshin-account-fix-before-after.webp",
+      "category": "Account reviews & fixes",
+      "category_key": "accounts",
+      "title": "Genshin Account Fix Before After",
+      "alt": "Genshin Impact account-fixing thumbnail comparing account outcomes.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-account-fix-before-after.webp"
+    },
+    {
+      "contact_sheet_number": 135,
+      "original_filename": "arle viewers pull.jpg",
+      "original_copy_filename": "arlecchino-viewer-pulls-original.jpg",
+      "webp_filename": "arlecchino-viewer-pulls.webp",
+      "category": "Character pulls & livestreams",
+      "category_key": "pulls",
+      "title": "Arlecchino Viewer Pulls",
+      "alt": "Genshin Impact Arlecchino viewer-pull livestream thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "arlecchino-viewer-pulls.webp"
+    },
+    {
+      "contact_sheet_number": 142,
+      "original_filename": "before natlan.jpg",
+      "original_copy_filename": "genshin-before-natlan-update-original.jpg",
+      "webp_filename": "genshin-before-natlan-update.webp",
+      "category": "Character builds & event content",
+      "category_key": "builds",
+      "title": "Genshin Before Natlan Update",
+      "alt": "Genshin Impact before-Natlan update thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-before-natlan-update.webp"
+    },
+    {
+      "contact_sheet_number": 149,
+      "original_filename": "c2 nahida pulling.jpg",
+      "original_copy_filename": "genshin-c2-nahida-pulls-original.jpg",
+      "webp_filename": "genshin-c2-nahida-pulls.webp",
+      "category": "Character pulls & livestreams",
+      "category_key": "pulls",
+      "title": "Genshin C2 Nahida Pulls",
+      "alt": "Genshin Impact C2 Nahida character-pull thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-c2-nahida-pulls.webp"
+    },
+    {
+      "contact_sheet_number": 163,
+      "original_filename": "chronicled wish vid.jpg",
+      "original_copy_filename": "genshin-chronicled-wish-explainer-original.jpg",
+      "webp_filename": "genshin-chronicled-wish-explainer.webp",
+      "category": "Guides & tutorials",
+      "category_key": "guides",
+      "title": "Genshin Chronicled Wish Explainer",
+      "alt": "Genshin Impact Chronicled Wish explainer thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-chronicled-wish-explainer.webp"
+    },
+    {
+      "contact_sheet_number": 175,
+      "original_filename": "exploration nat.jpg",
+      "original_copy_filename": "genshin-natlan-exploration-event-original.jpg",
+      "webp_filename": "genshin-natlan-exploration-event.webp",
+      "category": "Character builds & event content",
+      "category_key": "builds",
+      "title": "Genshin Natlan Exploration Event",
+      "alt": "Genshin Impact Natlan exploration and event thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-natlan-exploration-event.webp"
+    },
+    {
+      "contact_sheet_number": 192,
+      "original_filename": "furina 2nd.jpg",
+      "original_copy_filename": "genshin-furina-pull-stream-original.jpg",
+      "webp_filename": "genshin-furina-pull-stream.webp",
+      "category": "Character pulls & livestreams",
+      "category_key": "pulls",
+      "title": "Genshin Furina Pull Stream",
+      "alt": "Genshin Impact Furina pull-stream thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-furina-pull-stream.webp"
+    },
+    {
+      "contact_sheet_number": 201,
+      "original_filename": "GENSHIN 6.7 7.0.jpg",
+      "original_copy_filename": "genshin-viewer-account-review-original.jpg",
+      "webp_filename": "genshin-viewer-account-review.webp",
+      "category": "Account reviews & fixes",
+      "category_key": "accounts",
+      "title": "Genshin Viewer Account Review",
+      "alt": "Genshin Impact viewer-account review thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-viewer-account-review.webp"
+    },
+    {
+      "contact_sheet_number": 203,
+      "original_filename": "genshin 7.0 12 aug.jpg",
+      "original_copy_filename": "genshin-70-viewer-pulls-original.jpg",
+      "webp_filename": "genshin-70-viewer-pulls.webp",
+      "category": "Character pulls & livestreams",
+      "category_key": "pulls",
+      "title": "Genshin 70 Viewer Pulls",
+      "alt": "Genshin Impact version 7.0 viewer-pulls livestream thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-70-viewer-pulls.webp"
+    },
+    {
+      "contact_sheet_number": 215,
+      "original_filename": "grocery simu.jpg",
+      "original_copy_filename": "grocery-simulator-channel-gameplay-original.jpg",
+      "webp_filename": "grocery-simulator-channel-gameplay.webp",
+      "category": "Gaming & creative variety",
+      "category_key": "variety",
+      "title": "Grocery Simulator Channel Gameplay",
+      "alt": "Grocery Simulator gameplay thumbnail featuring the Ranger channel host.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "grocery-simulator-channel-gameplay.webp"
+    },
+    {
+      "contact_sheet_number": 245,
+      "original_filename": "mavu cons copy.jpg",
+      "original_copy_filename": "genshin-mavuika-cons-livestream-original.jpg",
+      "webp_filename": "genshin-mavuika-cons-livestream.webp",
+      "category": "Character pulls & livestreams",
+      "category_key": "pulls",
+      "title": "Genshin Mavuika Cons Livestream",
+      "alt": "Genshin Impact Mavuika constellations livestream thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-mavuika-cons-livestream.webp"
+    },
+    {
+      "contact_sheet_number": 260,
+      "original_filename": "Neon Genshin Imaginarium Theater Thumbnail.png",
+      "original_copy_filename": "genshin-imaginarium-theater-update-original.png",
+      "webp_filename": "genshin-imaginarium-theater-update.webp",
+      "category": "Character builds & event content",
+      "category_key": "builds",
+      "title": "Genshin Imaginarium Theater Update",
+      "alt": "Genshin Impact Imaginarium Theater version 7.2 update thumbnail.",
+      "width": 1671,
+      "height": 941,
+      "original_width": 1671,
+      "original_height": 941,
+      "aspect_ratio": 1.77577,
+      "webp_quality": 84,
+      "new_filename": "genshin-imaginarium-theater-update.webp"
+    },
+    {
+      "contact_sheet_number": 295,
+      "original_filename": "ranger is live 17oct 24.jpg",
+      "original_copy_filename": "ranger-gaming-livestream-original.jpg",
+      "webp_filename": "ranger-gaming-livestream.webp",
+      "category": "Gaming & creative variety",
+      "category_key": "variety",
+      "title": "Ranger Gaming Livestream",
+      "alt": "Ranger Gaming livestream thumbnail featuring a Genshin Impact character.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "ranger-gaming-livestream.webp"
+    },
+    {
+      "contact_sheet_number": 298,
+      "original_filename": "rocket league.jpg",
+      "original_copy_filename": "rocket-league-channel-gameplay-original.jpg",
+      "webp_filename": "rocket-league-channel-gameplay.webp",
+      "category": "Gaming & creative variety",
+      "category_key": "variety",
+      "title": "Rocket League Channel Gameplay",
+      "alt": "Rocket League gameplay thumbnail featuring the Ranger channel host.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "rocket-league-channel-gameplay.webp"
+    },
+    {
+      "contact_sheet_number": 300,
+      "original_filename": "skirk guide live.jpg",
+      "original_copy_filename": "genshin-skirk-guide-livestream-original.jpg",
+      "webp_filename": "genshin-skirk-guide-livestream.webp",
+      "category": "Guides & tutorials",
+      "category_key": "guides",
+      "title": "Genshin Skirk Guide Livestream",
+      "alt": "Genshin Impact Skirk guide livestream thumbnail.",
+      "width": 1920,
+      "height": 1080,
+      "original_width": 1920,
+      "original_height": 1080,
+      "aspect_ratio": 1.77778,
+      "webp_quality": 84,
+      "new_filename": "genshin-skirk-guide-livestream.webp"
+    }
+  ],
+  "archive_audit": {
+    "pillow_registered_image_files": 360,
+    "contact_sheet_indexed_images": 355,
+    "decoded_successfully": 360,
+    "decode_errors": [],
+    "aspect_ratio_groups": {
+      "16:9": 351,
+      "other": 7,
+      "portrait": 2
+    },
+    "exact_duplicate_groups": [],
+    "near_identical_candidates_phash_distance_at_most_4": [
+      {
+        "file_a": "10 april 1920x1080 p.jpg",
+        "file_b": "10 april.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "12 hours wali.png",
+        "file_b": "12 wali.png",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "28 januray .jpg",
+        "file_b": "5.4 special program1.jpg",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "4.6sa copy.jpg",
+        "file_b": "4.7sa copy.jpg",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "5.3 spiral abysss.jpg",
+        "file_b": "5.4 spiral abysss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.3 spiral abysss.jpg",
+        "file_b": "5.5 spiral abysss copy.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.3 spiral abysss.jpg",
+        "file_b": "5.6 spiral abysss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.3 spiral abysss.jpg",
+        "file_b": "5.7 spiral abysss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.4 spiral abysss.jpg",
+        "file_b": "5.5 spiral abysss copy.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.4 spiral abysss.jpg",
+        "file_b": "5.6 spiral abysss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.4 spiral abysss.jpg",
+        "file_b": "5.7 spiral abysss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.5 spiral abysss copy.jpg",
+        "file_b": "5.6 spiral abysss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.5 spiral abysss copy.jpg",
+        "file_b": "5.7 spiral abysss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "5.6 spiral abysss.jpg",
+        "file_b": "5.7 spiral abysss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "6.0 spiral abysss.jpg",
+        "file_b": "6.1 spiral abyss.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "7 june new event  copy.jpg",
+        "file_b": "8 june sum.jpg",
+        "phash_distance": 4
+      },
+      {
+        "file_a": "7.2 genshin.jpg",
+        "file_b": "7.2 genshin.psd",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "7.2 genshin.jpg",
+        "file_b": "Neon Genshin Imaginarium Theater Thumbnail.png",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "7.2 genshin.psd",
+        "file_b": "Neon Genshin Imaginarium Theater Thumbnail.png",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "8 april 2024.jpg",
+        "file_b": "8 april 2024.png",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "account fixing 24 march 26.jpg",
+        "file_b": "fix account 24 mar.png",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "columbina c6 stream.jpg",
+        "file_b": "columbina c6.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "Crimson Desert live_.jpg",
+        "file_b": "Gemini_Generated_Image_pq9ci6pq9ci6pq9c.png",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "GENSHIN 6.7 7.0.jpg",
+        "file_b": "GENSHIN 7.0.psd",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "genshin 7.0 11 aug.psd",
+        "file_b": "genshin 7.jpg",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "genshin odette.jpg",
+        "file_b": "genshin odette.psd",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "hot weather copy.jpg",
+        "file_b": "hot weather.jpg",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "last event copy.jpg",
+        "file_b": "last event copy.png",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "mavuika simple.jpg",
+        "file_b": "mavuika.jpg",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "topupfactory banner.jpg",
+        "file_b": "topupfactory banner.png",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "topupfactory banner.jpg",
+        "file_b": "topupfactory banner2k.png",
+        "phash_distance": 0
+      },
+      {
+        "file_a": "topupfactory banner.png",
+        "file_b": "topupfactory banner2k.png",
+        "phash_distance": 2
+      },
+      {
+        "file_a": "yelan BUILDD.jpg",
+        "file_b": "yelan copy.jpg",
+        "phash_distance": 2
+      }
+    ],
+    "near_identical_candidate_pair_count": 33,
+    "note": "Perceptual hash candidates indicate closely matching image composition. Some retain changed version labels or overlays and are not byte-identical."
+  },
+  "selection_notes": [
+    "Contact-sheet item 183, fix account 24 mar.png, was not selected because it is near-identical to item 120, account fixing 24 march 26.jpg (perceptual hash distance 2/63). Item 201, GENSHIN 6.7 7.0.jpg, was selected instead for the same account-review/fixing category.",
+    "Contact-sheet item 218, grocery_.jpg, was replaced by item 298, rocket league.jpg, to keep the variety category from using a second grocery-simulator variation and include a distinct game."
+  ]
+}

@@ -1,0 +1,18 @@
+# Private source files: publish only the privacy-safe résumé copy.
+/assets/resume/Deepak Chhajer_Amity Resume Latest.pdf
+# Private account recovery codes must never be deployed.
+/assets/certificates/95789657_2026-9-10 17_50_22.pdf
+
+# Local-only portfolio source files
+/assets/images/profile.webp.png
+/assets/thumbnails/contact-sheets/
+/assets/thumbnails/selected/*-original.*
+/create_contact_sheets.py
+/prepare_thumbnail_portfolio.py
+/assets/resume/Deepak Chhajer Amity Resume Latest.pdf
+/assets/certificates/95789657_2026-9-10 17_50_22.pdf
+/assets/projects/Pisces-cosmetics/poster 1.pdf
+/assets/projects/maanvriksh/Deepak cup.pdf
+/assets/projects/maanvriksh/Tote Bag.pdf
+/assets/projects/maanvriksh/E brochure.pdf
+/assets/projects/maanvriksh/deepk letter.pdf
