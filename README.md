@@ -25,7 +25,7 @@ The site is designed for a repository root deployment: `index.html` is at the ro
 - `assets/projects/previews/` — optimized WebP previews generated from supplied academic project artwork.
 - `assets/thumbnails/selected/` — 20 selected Ranger Gaming thumbnail copies, optimized WebP gallery images and selection manifest.
 - `assets/research/` — research paper and MediaCon 2026 presentation deck downloads.
-- `assets/resume/public/Deepak Chhajer_Amity Resume Latest with pfp.pdf` - current public resume file supplied by the user.
+- `assets/resume/public/Deepak-Chhajer-Resume-Latest.pdf` - current public resume file supplied by the user; `deepak-chhajer-resume.pdf` is retained as a compatibility URL for previously cached pages.
 - `assets/resume/` and `assets/certificates/` — supplied source documents. Keep private source files excluded from public deployment.
 - `.gitignore` — excludes the original unredacted résumé and private account recovery-code file.
 
