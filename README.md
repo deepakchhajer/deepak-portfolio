@@ -25,7 +25,7 @@ The site is designed for a repository root deployment: `index.html` is at the ro
 - `assets/projects/previews/` — optimized WebP previews generated from supplied academic project artwork.
 - `assets/thumbnails/selected/` — 20 selected Ranger Gaming thumbnail copies, optimized WebP gallery images and selection manifest.
 - `assets/research/` — research paper and MediaCon 2026 presentation deck downloads.
-- `assets/resume/public/deepak-chhajer-resume.pdf` — public résumé copy based on the supplied résumé. Phone, student ID and personal-information block are omitted; the MA year reflects the user's confirmed 2025 detail.
+- `assets/resume/public/Deepak Chhajer_Amity Resume Latest with pfp.pdf` - current public resume file supplied by the user.
 - `assets/resume/` and `assets/certificates/` — supplied source documents. Keep private source files excluded from public deployment.
 - `.gitignore` — excludes the original unredacted résumé and private account recovery-code file.
 
@@ -35,5 +35,5 @@ Ranger Gaming is identified as a friend's channel/client project. The owner led 
 
 Research results are described as self-reported perceptions from a non-probability sample; the page does not claim sales impact or causal brand growth. The MA batch year is shown as 2025 per the user's confirmation.
 
-The local `assets/certificates/` folder includes a private account-recovery document, which is excluded from the page and Git tracking. Never remove its ignore rule or publish that file. The source résumé is retained locally and ignored; only the privacy-safe public copy is linked.
+The local `assets/certificates/` folder includes a private account-recovery document, which is excluded from the page and Git tracking. Never remove its ignore rule or publish that file. The source résumé is retained locally and ignored; only the public resume file is linked.
 
