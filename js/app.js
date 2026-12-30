@@ -6,11 +6,13 @@ import { initReveal } from './modules/reveal.js';
 import { initSectionCuts } from './modules/section-cuts.js';
 import { initPointerEffects } from './modules/pointer-effects.js';
 import { initPetals, initBoughs } from './modules/petals.js';
+import { initMeadow } from './modules/meadow.js';
+import { initCharacter } from './modules/character.js';
 import { initCursor } from './modules/cursor.js';
 import { initMusic } from './modules/music.js';
 import { initBooking } from './modules/booking.js';
 import { initPage } from './modules/page.js';
 
-for (const start of [initPage, initNavigation, initGallery, initViewer, initReveal, initSectionCuts, initPointerEffects, initPetals, initBoughs, initCursor, initMusic, initBooking]) {
+for (const start of [initPage, initNavigation, initGallery, initViewer, initReveal, initSectionCuts, initPointerEffects, initPetals, initBoughs, initMeadow, initCharacter, initCursor, initMusic, initBooking]) {
   try { start(); } catch (error) { console.error(`${start.name} failed`, error); }
 }

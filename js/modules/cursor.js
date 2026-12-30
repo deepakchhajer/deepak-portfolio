@@ -7,6 +7,7 @@ const PLACES = [
   ['.platform-grid article:has(.platform-youtube)', 'Publish', 1, '#d81b33'],
   ['.platform-grid article:has(.platform-instagram)', 'Engage', 0, '#c2255c'],
   ['.platform-grid article:has(.platform-discord)', 'Chat', 3, '#5b3fe0'],
+  ['.character', 'Say hi', 3, '#5b3fe0'],
   ['.contact [data-book]', 'Pick a time', 2, '#7a5200'],
 ];
 const LEAF = ['', 'Move me', 0, '#2f6b1f'];

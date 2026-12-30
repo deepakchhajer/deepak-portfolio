@@ -1,4 +1,5 @@
 import { $, $$, motionAllowed } from './dom.js';
+import { wind } from './meadow.js';
 
 const CELL = 128; // petals.webp is one row of 128px cells: 0-3 petals, 4-5 blossoms, 6-9 leaves, 10-11 grass.
 const KINDS = [6, 0, 4, 7, 2, 8, 1, 9, 5, 3];
@@ -8,10 +9,10 @@ const random = (min, max) => min + Math.random() * (max - min);
 export function initPetals() {
   const canvas = $('.petals'), hero = canvas?.closest('.hero'), pen = canvas?.getContext('2d'), hills = hero && $('.scene img', hero);
   if (!pen || !hills) return;
-  const ground = canvas.cloneNode(); // The still layer: grass and small petals.
+  const ground = canvas.cloneNode(); // The still layer: small petals.
   canvas.before(ground);
   const root = document.documentElement, moving = motionAllowed(), sprites = new Image(), pointer = { x: -999, y: -999, time: 0 };
-  let width = 0, height = 0, petals = [], ridge = [], avoid = [], canopy = null, frame = 0, last = 0, visible = true, gust = -400, nextGust = 0;
+  let width = 0, height = 0, petals = [], tufts = [], ridge = [], avoid = [], canopy = null, frame = 0, last = 0, visible = true, gust = -400, nextGust = 0;
 
   /** Read the top edge of the grass from the hills picture, which is transparent above it. */
   const readRidge = box => {
@@ -45,7 +46,7 @@ export function initPetals() {
     ink.drawImage(sprites, cell * CELL, 0, CELL, CELL, -size / 2, -size / 2, size, size);
     ink.restore();
   };
-  /** Grass tufts and a scatter of small fallen petals, drawn once behind the ones that move. */
+  /** Places the grass tufts, and draws a scatter of small fallen petals once behind everything that moves. */
   const layGround = scale => {
     const next = seeded(77), small = width < 700, things = [];
     ground.width = canvas.width;
@@ -60,11 +61,12 @@ export function initPetals() {
       things.push({ x, y, near: Math.max(0, near), tuft, cell: tuft ? 10 + Math.floor(next() * 2) : KINDS[Math.floor(next() * KINDS.length)], turn: next() * 6.3, mix: next() });
     }
     things.sort((a, b) => a.y - b.y);
+    tufts = [];
     for (const { x, y, near, tuft, cell, turn, mix } of things) {
       const size = tuft ? (16 + 46 * near) * (0.7 + mix * 0.6) : (4 + 11 * near) * (0.8 + mix * 0.6);
       const text = free(x, y) ? 1 : 0.35;
-      ink.globalAlpha = (tuft ? 0.62 : 0.85) * text;
-      if (tuft) stamp(ink, cell, x, y - size * 0.45, size, 1, (mix - 0.5) * 0.2);
+      ink.globalAlpha = 0.85 * text;
+      if (tuft) tufts.push({ x, y, size, cell, alpha: 0.62 * text, bend: (mix - 0.5) * 0.2 });
       else {
         ink.fillStyle = '#0c1a0855';
         ink.beginPath();
@@ -128,6 +130,14 @@ export function initPetals() {
   };
   const paint = now => {
     pen.clearRect(0, 0, width, height);
+    for (const { x, y, size, cell, alpha, bend } of tufts) { // Rooted at the bottom, leaning with the wind; the breeze adds a push as it passes.
+      const lean = bend + (moving ? wind(x + y, now / 1000) * 0.9 + 0.35 * Math.exp(-(((x - gust) / 130) ** 2)) : 0.1);
+      pen.save();
+      pen.globalAlpha = alpha;
+      pen.transform(1, 0, -lean, 1, x, y);
+      pen.drawImage(sprites, cell * CELL, 0, CELL, CELL, -size / 2, -size * 0.95, size, size);
+      pen.restore();
+    }
     for (const petal of petals) draw(petal, now);
   };
   const tick = now => {
