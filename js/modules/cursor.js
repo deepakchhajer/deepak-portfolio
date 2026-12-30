@@ -1,73 +1,25 @@
-import { $$, el, motionAllowed } from './dom.js';
-
-const CLICKABLE = 'a[href],button:not(:disabled),summary,label,[role="button"]';
+import { el, motionAllowed } from './dom.js';
 
 /**
- * Viewfinder brackets that trail the pointer and snap around anything clickable.
+ * Small like, play, bell and comment reactions that float up when a main button is clicked, as in a live stream.
  * The pointer itself is an ordinary CSS cursor (nature.css), so it never lags and needs no script.
  */
 export function initCursor() {
   if (!motionAllowed() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  const root = document.documentElement, label = el('b');
-  const finder = el('div', { className: 'finder' }, el('i'), el('i'), el('i'), el('i'), label);
-  finder.setAttribute('aria-hidden', 'true');
-  document.body.append(finder);
-  const now = { x: 0, y: 0, w: 30, h: 30 }, mouse = { x: 0, y: 0 };
-  let frame = 0, item = null;
-
-  /** Where the brackets should be: around the item, around a petal, or close to the pointer. */
-  const goal = () => {
-    if (item?.isConnected) {
-      const box = item.getBoundingClientRect(), gap = 6;
-      return { x: box.left - gap, y: box.top - gap, w: box.width + gap * 2, h: box.height + gap * 2 };
-    }
-    const size = root.classList.contains('on-petal') ? 50 : 30;
-    return { x: mouse.x - size / 2, y: mouse.y - size / 2, w: size, h: size };
-  };
-  const follow = () => {
-    const to = goal();
-    let left = 0;
-    for (const key in now) {
-      now[key] += (to[key] - now[key]) * 0.24;
-      left = Math.max(left, Math.abs(to[key] - now[key]));
-    }
-    finder.style.transform = `translate3d(${now.x}px, ${now.y}px, 0)`;
-    finder.style.width = `${now.w}px`;
-    finder.style.height = `${now.h}px`;
-    frame = left > 0.3 ? requestAnimationFrame(follow) : 0;
-  };
-  const update = target => {
-    const petal = root.classList.contains('on-petal');
-    if (target !== undefined) item = target?.closest?.(CLICKABLE) ?? null;
-    const words = petal ? 'Move me' : item?.matches('[data-title]') ? 'View' : '';
-    finder.classList.toggle('is-open', petal || Boolean(item));
-    finder.classList.toggle('is-small', petal || (item?.offsetHeight ?? 0) < 90);
-    finder.classList.toggle('has-label', Boolean(words));
-    if (words) label.textContent = words;
-    frame ||= requestAnimationFrame(follow);
-  };
-
-  document.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    mouse.x = event.clientX;
-    mouse.y = event.clientY;
-    if (!finder.classList.contains('is-on')) {
-      Object.assign(now, { x: mouse.x - 15, y: mouse.y - 15 });
-      finder.classList.add('is-on');
-    }
-    update(event.target);
-  }, { passive: true });
-  // The page can move under a still pointer.
-  addEventListener('scroll', () => {
-    if (finder.classList.contains('is-on')) update(document.elementFromPoint(mouse.x, mouse.y));
-  }, { passive: true });
-  new MutationObserver(() => update()).observe(root, { attributes: true, attributeFilter: ['class'] });
-  root.addEventListener('pointerleave', () => finder.classList.remove('is-on'));
-
-  // A click squeezes the brackets like a camera focusing.
+  let turn = 0;
   document.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button) return;
-    for (const corner of $$('i', finder)) corner.animate([{ borderColor: '#0866b8' }, { borderColor: '#e2322c', offset: 0.3 }, { borderColor: '#0866b8' }], 420);
-    finder.animate([{ scale: 1 }, { scale: 0.93, offset: 0.35 }, { scale: 1 }], { duration: 300, easing: 'ease-out' });
+    if (event.pointerType !== 'mouse' || event.button || !event.target.closest?.('.button,.nav-cta')) return;
+    for (let i = 0; i < 3; i++) {
+      const bit = el('i', { className: 'reaction', ariaHidden: 'true' }), side = (i - 1) * 24 + Math.random() * 14 - 7, rise = 70 + Math.random() * 45;
+      bit.style.left = `${event.clientX}px`;
+      bit.style.top = `${event.clientY}px`;
+      bit.style.backgroundPosition = `${(turn++ % 4) * (100 / 3)}% 0`;
+      document.body.append(bit);
+      bit.animate([
+        { transform: 'translate(0, 0) scale(.2)', opacity: 0 },
+        { transform: `translate(${side * 0.6}px, ${-rise * 0.4}px) rotate(${side * 0.5}deg) scale(1)`, opacity: 1, offset: 0.3 },
+        { transform: `translate(${side * 1.3}px, ${-rise}px) rotate(${-side * 0.5}deg) scale(.7)`, opacity: 0 },
+      ], { duration: 950 + i * 110, delay: i * 45, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }).finished.catch(() => {}).then(() => bit.remove());
+    }
   }, { passive: true });
 }
