@@ -254,3 +254,42 @@ body{background-color:#f5f2e9;background-image:linear-gradient(#19384a12 1px,tra
 .gallery-card-meta{padding:11px 4px 14px}.gallery-card:hover{transform:translateY(-7px) rotate(-.4deg);box-shadow:9px 14px 0 #21303b28,0 20px 38px #10223220}
 @media(max-width:760px){.capability-list article{grid-template-columns:36px minmax(0,1fr) 34px;gap:12px;padding:15px 14px}.capability-list article:hover{padding-inline:14px}.capability-list h3{font-size:15px}.capability-list p{grid-column:2;grid-row:2;margin:-7px 0 1px}.capability-list article>span{grid-column:3;grid-row:1 / span 2}.capabilities:after{right:4%;top:28%;font-size:22px}.work{background-image:radial-gradient(ellipse at 10% 105%,#a0bc69 0 24%,transparent 25%),radial-gradient(ellipse at 85% 107%,#789d58 0 30%,transparent 31%),linear-gradient(180deg,#b9d5df 0%,#e6efe9 45%,#dce8ce 58%,#bed18a 59%,#849f60 100%)}}
 @media(prefers-reduced-motion:reduce){.capability-list article,.gallery-card{transition:none!important}.capabilities:after{animation:none!important}}
+
+/* Toolkit: deep navy glass with authentic, brand-colored product marks. */
+#skills.section-pad{position:relative;isolation:isolate;overflow:hidden;background-color:#071426;background-image:radial-gradient(ellipse at 13% 18%,#1178a82b,transparent 34%),radial-gradient(ellipse at 87% 78%,#7750a81a,transparent 32%),linear-gradient(#9ac9ee0a 1px,transparent 1px),linear-gradient(90deg,#9ac9ee0a 1px,transparent 1px);background-size:auto,auto,88px 88px,88px 88px;color:#f2f6fc}
+#skills .section-top{border-color:#b9dbf22b}
+#skills .section-top .eyebrow{color:#7ce9ed}
+#skills .section-top .eyebrow span{color:#ff895c}
+#skills .section-index{color:#91a8c2}
+#skills .skills-grid h2{color:#f5f7fb}
+#skills .skills-grid h2 em{color:#7ce9ed}
+#skills .skills-grid>div:first-child>p{color:#b4c3d5}
+#skills .skill-groups>div{border-color:#b9dbf222}
+#skills .skill-groups h3{color:#8be4ec}
+#skills .skill-groups p{color:#bdcada}
+#skills .tool-wall{margin-top:66px;padding:clamp(20px,3vw,38px);border:1px solid #c4e1fa24;border-radius:25px;background:linear-gradient(135deg,#ffffff0b,#ffffff03 55%,#8bbce609);backdrop-filter:blur(18px);box-shadow:0 24px 70px #02081455,inset 0 1px #ffffff12}
+#skills .tool-wall-heading{margin-bottom:24px}
+#skills .tool-wall-heading .eyebrow{color:#ff895c}
+#skills .tool-wall-heading>p:last-child{color:#b9c9dc}
+#skills .tool-card{isolation:isolate;min-height:194px;padding:22px 12px 20px;border:1px solid #c7e5ff20;border-radius:19px;background:linear-gradient(150deg,#162c45d9,#0b1b2edb);box-shadow:inset 0 1px #ffffff12,0 12px 30px #02081435;backdrop-filter:blur(12px)}
+#skills .tool-card::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--tile,#78e5e8) 20%,transparent),transparent 60%);opacity:.35;pointer-events:none;transition:opacity .35s}
+#skills .tool-card>*{position:relative;z-index:1}
+#skills .tool-card:hover{background:linear-gradient(150deg,#1a3553ed,#0d2035ed);border-color:color-mix(in srgb,var(--tile,#78e5e8) 70%,#ffffff);box-shadow:0 20px 46px #0208147a,0 0 28px color-mix(in srgb,var(--tile,#78e5e8) 14%,transparent),inset 0 1px #ffffff20}
+#skills .tool-card:hover::before{opacity:.8}
+#skills .tool-card h3{color:#f2f6fb;font-size:13px;letter-spacing:-.015em}
+#skills .tool-card p{color:#aebfd2;font-size:9px}
+#skills .tool-cube{width:70px;height:70px;margin-bottom:21px;border:1px solid #ffffffc9;border-radius:20px;background:linear-gradient(145deg,#ffffff,#d9e9f6)!important;box-shadow:inset 0 1px #fff,0 8px 20px #0004,7px 9px 0 #07101c,10px 15px 25px #0008}
+#skills .tool-cube::before{border-color:#d6e7f4aa;background:linear-gradient(90deg,#dcecf8,#9fb9d0)}
+#skills .tool-cube::after{border-color:#d8e8f5aa;background:linear-gradient(#c4d8e9,#7892a9)}
+#skills .tool-logo-surface{width:50px;height:50px;border:1px solid #ffffffd9;border-radius:14px;background:linear-gradient(145deg,#fff,#edf5fc);box-shadow:0 4px 12px #0b20312e,inset 0 1px #fff}
+#skills .tool-logo{width:34px;height:34px;filter:none}
+#skills .tool-logo-surface.logo-unavailable .tool-logo-fallback{background:linear-gradient(145deg,#fff,#edf5fc);color:#152a40}
+#skills .secondary-logo{width:22px;height:22px}
+#skills .analytics-mark{position:absolute;right:3px;bottom:3px;display:flex;align-items:end;gap:2px;width:17px;height:16px;padding:3px;border-radius:5px;background:#09213a;box-shadow:0 2px 7px #0005}
+#skills .analytics-mark i{display:block;width:3px;border-radius:2px 2px 1px 1px;background:#78e5e8}
+#skills .analytics-mark i:nth-child(1){height:5px}
+#skills .analytics-mark i:nth-child(2){height:8px;background:#ff895c}
+#skills .analytics-mark i:nth-child(3){height:11px;background:#78e5e8}
+@media(max-width:720px){#skills .tool-wall{margin-top:46px;padding:18px;border-radius:20px}#skills .tool-wall-heading{display:block}#skills .tool-wall-heading>p:last-child{margin-top:12px}#skills .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#skills .tool-card{min-height:174px;padding:19px 8px 16px}#skills .tool-cube{width:64px;height:64px;margin-bottom:18px}#skills .tool-logo-surface{width:46px;height:46px}#skills .tool-logo{width:31px;height:31px}}
+@media(max-width:380px){#skills .tool-wall{padding:14px}#skills .tool-grid{gap:8px}#skills .tool-card h3{font-size:11px}#skills .tool-card p{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#skills .tool-card,#skills .tool-card::before,#skills .tool-cube,#skills .tool-logo-surface{transition:none!important}}

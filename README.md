@@ -29,6 +29,8 @@ The site is designed for a repository root deployment: `index.html` is at the ro
 - `assets/resume/` and `assets/certificates/` — supplied source documents. Keep private source files excluded from public deployment.
 - `.gitignore` — excludes the original unredacted résumé and private account recovery-code file.
 
+The toolkit cards use recognizable product marks from the Simple Icons CDN and the vidIQ brand asset host. YouTube Analytics uses the YouTube mark because the analytics area is part of YouTube Studio; a small chart detail distinguishes the card without presenting it as a separate official logo.
+
 ## Content and attribution notes
 
 Ranger Gaming is identified as a friend's channel/client project. The owner led major decisions; Deepak's described role is execution and channel operations. The channel lifetime metrics are explicitly labeled as lifetime figures and are not attributed solely to the 2023–2025 work period.
