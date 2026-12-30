@@ -19,13 +19,13 @@
 .cloud-b,.cloud-c{left:0;background-image:url(../../assets/images/scene/cloud-wide.webp);aspect-ratio:1000/430}
 .cloud-b{top:9%;width:clamp(200px,24vw,400px);transform:translateX(74vw)}
 .cloud-c{top:22%;width:clamp(130px,14vw,230px);opacity:.75;transform:translateX(9vw)}
-@media(prefers-reduced-motion:no-preference){
-  .cloud-a{animation:cloud-float 46s ease-in-out infinite alternate}
-  .cloud-b{animation:cloud-cross 120s linear -86s infinite}
-  .cloud-c{animation:cloud-cross 170s linear -40s infinite}
-  .tag{animation:tag-bob 5.5s ease-in-out infinite alternate}.tag-2,.tag-4{animation-delay:-2.7s}
-  .pupil{animation:look 6s ease-in-out infinite}
-}
+
+  :where(html.motion) .cloud-a{animation:cloud-float 46s ease-in-out infinite alternate}
+  :where(html.motion) .cloud-b{animation:cloud-cross 120s linear -86s infinite}
+  :where(html.motion) .cloud-c{animation:cloud-cross 170s linear -40s infinite}
+  :where(html.motion) .tag{animation:tag-bob 5.5s ease-in-out infinite alternate}:where(html.motion) .tag-2,:where(html.motion) .tag-4{animation-delay:-2.7s}
+  :where(html.motion) .pupil{animation:look 6s ease-in-out infinite}
+
 @keyframes cloud-float{from{transform:translate3d(-7%,0,0)}to{transform:translate3d(17%,1.5%,0)}}
 @keyframes cloud-cross{from{transform:translate3d(-42vw,0,0)}to{transform:translate3d(104vw,0,0)}}
 @keyframes tag-bob{from{translate:0 -4px}to{translate:0 7px}}

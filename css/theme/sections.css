@@ -2,7 +2,7 @@
 .section-top{display:flex;justify-content:center;border:0;padding:0;margin:0 0 14px}
 .section-top>.eyebrow{display:none}
 .section-top .section-index,.contact .section-index{position:relative;z-index:2;display:inline-block;translate:-92px 0;rotate:-13deg;padding:10px 24px 10px 26px;background:#dff0fc;color:#26282c;font:600 15px/1 var(--display);letter-spacing:-.01em;text-transform:lowercase;border-radius:3px;box-shadow:0 7px 14px #2123261a}
-.section-index:before{content:"✳";position:absolute;left:-10px;top:-13px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#1496f0;color:#fff;font:700 15px/1 Arial,sans-serif;box-shadow:0 3px 7px #0002,inset 0 0 0 2px #ffffff4d}
+.section-index:before{content:"✱";position:absolute;left:-10px;top:-13px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#1496f0;color:#fff;font:700 15px/1 Arial,sans-serif;box-shadow:0 3px 7px #0002,inset 0 0 0 2px #ffffff4d}
 .section-index:after{content:"";position:absolute;left:24px;top:-13px;width:9px;height:22px;border:2.500px solid #1496f0;border-radius:7px;rotate:24deg}
 .section-index::first-letter{text-transform:uppercase}
 
@@ -133,7 +133,7 @@ body:has(.lightbox:not([hidden])) .quick-dock{visibility:hidden}.lightbox{color:
 .platform-instagram{--edge:#8a1f78;--face:radial-gradient(circle at 28% 108%,#fdf497 0 6%,#fd5949 42%,#d6249f 62%,#285aeb 96%)}
 .platform-discord{--edge:#3640b5;--face:linear-gradient(145deg,#6f7bff,#5865f2)}
 .platform-grid article:hover .platform-logo{transform:perspective(700px) rotateX(4deg) rotateY(14deg) translateY(-7px) scale(1.07)}
-@media(prefers-reduced-motion:no-preference){.platform-logo{animation:logo-float 5s ease-in-out infinite alternate}.platform-grid article:nth-child(2) .platform-logo{animation-delay:-1.7s}.platform-grid article:nth-child(3) .platform-logo{animation-delay:-3.3s}}
+:where(html.motion) .platform-logo{animation:logo-float 5s ease-in-out infinite alternate}:where(html.motion) .platform-grid article:nth-child(2) .platform-logo{animation-delay:-1.7s}:where(html.motion) .platform-grid article:nth-child(3) .platform-logo{animation-delay:-3.3s}
 @keyframes logo-float{from{translate:0 3px}to{translate:0 -5px}}
 
 /* MannVriksh pieces and certificate links: both open in the image viewer. */
@@ -146,4 +146,4 @@ body:has(.lightbox:not([hidden])) .quick-dock{visibility:hidden}.lightbox{color:
 .credential-list article{grid-template-columns:35px minmax(0,1fr)}.credential-list a{display:inline-flex;align-items:center;min-height:32px;margin:8px 18px 0 0;font-size:14px;text-underline-offset:3px}
 @media(hover:hover){.touchpoint-grid a:hover{translate:0 -5px}}
 @media(max-width:720px){.lightbox{grid-template-columns:44px 1fr 44px;gap:0 6px}.lightbox figure{max-width:calc(100vw - 116px)}.touchpoint-grid{grid-template-columns:1fr 1fr;gap:16px 14px}.touchpoint-grid a{padding:6px 6px 0;box-shadow:4px 6px 0 var(--shadow)}}
-@media(prefers-reduced-motion:reduce){.touchpoint-grid a{transition:none}}
+:where(html:not(.motion)) .touchpoint-grid a{transition:none}

@@ -1,7 +1,11 @@
 // Runs before first paint. Kept tiny and separate so no inline script is needed.
+// html.motion switches every animation on. The visitor's own choice wins; otherwise the device setting decides.
 (() => {
   const root = document.documentElement;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let choice = null;
+  try { choice = localStorage.getItem('motion'); } catch { /* Storage can be blocked. */ }
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (choice ? choice === 'off' : calm) return;
   root.classList.add('motion');
   try {
     if (!location.hash && !sessionStorage.getItem('intro')) {

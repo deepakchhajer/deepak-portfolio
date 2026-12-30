@@ -14,7 +14,7 @@
 main{overflow-x:clip}
 @media(max-width:720px){.bough,.capabilities .bough{top:-34px;width:41vw;opacity:.75}}
 
-@media(prefers-reduced-motion:no-preference){.bough.is-near{animation:bough-sway 8s ease-in-out infinite alternate}.bough-right.is-near{animation-duration:9.5s}}
+:where(html.motion) .bough.is-near{animation:bough-sway 8s ease-in-out infinite alternate}:where(html.motion) .bough-right.is-near{animation-duration:9.5s}
 @keyframes bough-sway{from{transform:rotate(-1.1deg)}to{transform:rotate(1.3deg)}}
 
 /* Cursor: one comment bubble with a play button everywhere; only the main buttons turn it into a "like". */
@@ -43,7 +43,7 @@ main{overflow-x:clip}
 .music-bars{display:flex;align-items:center;gap:3px;height:18px}
 .music-bars i{width:3px;height:18px;border-radius:3px;background:#5a5f66;transform:scaleY(.22);transition:background .3s}
 .is-on>.music-bars i{background:#d81b33;transform:scaleY(.6)}
-@media(prefers-reduced-motion:no-preference){.is-on>.music-bars i{animation:music-bar 1.5s ease-in-out infinite alternate}.music-bars i:nth-child(2){animation-delay:-.5s!important}.music-bars i:nth-child(3){animation-delay:-1.1s!important}.music-bars i:nth-child(4){animation-delay:-.8s!important}}
+:where(html.motion) .is-on>.music-bars i{animation:music-bar 1.5s ease-in-out infinite alternate}:where(html.motion) .music-bars i:nth-child(2){animation-delay:-.5s!important}:where(html.motion) .music-bars i:nth-child(3){animation-delay:-1.1s!important}:where(html.motion) .music-bars i:nth-child(4){animation-delay:-.8s!important}
 @keyframes music-bar{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 body:has(.lightbox:not([hidden])) .music-toggle{visibility:hidden}
 @media(max-width:720px){.music-toggle{right:11px;bottom:22px;width:44px;padding:0;justify-content:center}.music-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}

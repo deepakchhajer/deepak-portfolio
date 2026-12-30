@@ -20,12 +20,12 @@ The site is designed for a repository root deployment: `index.html` is at the ro
 
 - `index.html` — accessible homepage, navigation, portfolio sections, project gallery and links.
 - `js/config.js` — **edit this** for booking days, times, length, email, or a Cal.com/Calendly link.
-- `js/boot.js` — runs before first paint (intro and reduced-motion choice). `js/app.js` — starts each feature independently.
-- `js/modules/` — one file per feature: navigation, gallery (filters), viewer (full-size images), reveal, section-cuts, pointer-effects, petals (opening scene), meadow (waving grass and the shared `wind`), character (anime portrait), cursor, music, booking, plus shared `dom.js` and the pure `booking-links.js`.
-- `css/styles.css` — base structure. `css/motion.css` — animation. `css/theme/` — the look, loaded in order: foundation, hero, sections, contact, components, booking, nature (sakura artwork and cursor), meadow (anime portrait and grass).
+- `js/boot.js` — runs before first paint (intro, and whether animations run: the visitor’s own choice first, otherwise the device setting). `js/app.js` — starts each feature independently.
+- `js/modules/` — one file per feature: navigation, gallery (filters), viewer (full-size images), reveal, section-cuts, pointer-effects, petals (opening scene), meadow (waving grass and the shared `wind`), character (chat-style stickers), cursor, music, booking, footer (animation switch, clock, large name), plus shared `dom.js` and the pure `booking-links.js`.
+- `css/styles.css` — base structure. `css/motion.css` — animation. `css/theme/` — the look, loaded in order: foundation, hero, sections, contact, components, booking, nature (sakura artwork and cursor), meadow (sticker character and grass), footer.
 - `assets/images/scene/` — original rendered hills and clouds made for this site. `assets/fonts/` — Mona Sans (SIL Open Font License, included).
 - `assets/images/nature/` — original sakura tree, branches and petals made for this site. `assets/images/cursor/` — the comment and like pointers, and the click reactions. `assets/audio/calm-hills.mp3` — original ambient music made for this site (`js/modules/music.js`; set `START_ON_FIRST_CLICK` to `false` there to keep it off until asked).
-- `assets/images/character/` — an original anime-style portrait drawn for this site after the portrait photo: `still.webp` (shown first, and with reduced motion) and `layers.webp` (the parts that `js/modules/character.js` moves).
+- `assets/images/character/` — original chat-style stickers drawn for this site after the portrait photo: `still.webp` (shown first, and with reduced motion) and `layers.webp` (the parts that `js/modules/character.js` moves).
 - `assets/images/profile.webp` — optimized profile portrait used by the homepage.
 - `assets/projects/previews/` — optimized WebP previews generated from supplied academic project artwork; `*-large.webp` files open in the viewer.
 - `assets/certificates/previews/` — web copies of the four public certificates.

@@ -11,8 +11,8 @@ export const el = (tag, { className, ...props } = {}, ...children) => {
   return node;
 };
 
-export const motionAllowed = () => document.documentElement.classList.contains('motion')
-  && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Decided once in boot.js, from the visitor's choice or the device setting. */
+export const motionAllowed = () => document.documentElement.classList.contains('motion');
 
 /** Run a callback at most once per frame. */
 export const perFrame = callback => {

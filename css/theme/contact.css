@@ -6,4 +6,3 @@
 .contact h2{font:800 clamp(62px,11vw,158px)/.86 var(--display);letter-spacing:-.055em;text-transform:uppercase;color:#fff;margin:0;text-shadow:0 5px 28px #14280f66}
 .contact .contact-content>.eyebrow{color:#fff;font-size:15px;margin-bottom:26px}.contact-content>p:not(.eyebrow){max-width:520px;margin-top:30px;color:#fff;font-size:18px;font-weight:500;line-height:1.5}
 .contact-email{color:#fff;border-color:#fff;font-weight:700}.contact-links a{background:#ffffff26;border:1px solid #ffffff80;color:#fff;font-weight:650;border-radius:9px;backdrop-filter:blur(8px)}.contact-links a:hover{background:#fff;color:var(--ink)}
-.site-footer{background:#f7f4ec;color:#4a4f56;border-color:var(--line);padding-bottom:112px}.site-footer .wordmark{color:var(--ink)}.site-footer a:hover{color:var(--blue)}
