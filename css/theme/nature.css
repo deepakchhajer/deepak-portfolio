@@ -23,9 +23,14 @@ main{overflow-x:clip}
   :root :is(.button,.nav-cta):not(:disabled):not(#_){cursor:url(../../assets/images/cursor/like.png) 2 2,pointer;cursor:image-set(url(../../assets/images/cursor/like.png) 1x,url(../../assets/images/cursor/like-2x.png) 2x) 2 2,pointer}
   :root :is(input:not([type=radio],[type=checkbox]),textarea){cursor:text}
 }
+/* Badge that pops out beside the pointer in a few chosen places (list in cursor.js) */
+.cursor-badge{position:fixed;left:0;top:0;z-index:210;pointer-events:none}
+.cursor-badge span{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:99px;background:var(--badge,#d81b33);color:#fff;box-shadow:0 0 0 2px #fff,0 8px 20px #1f232640;font:750 13px/1 var(--display);white-space:nowrap;transform-origin:0 0;scale:0;opacity:0;transition:scale .28s var(--ease-pop,ease-out),opacity .16s,background .25s}
+.cursor-badge.is-on span{scale:1;opacity:1}
+.cursor-badge i{width:26px;height:26px;background:url(../../assets/images/cursor/reactions.webp) 0 0/400% 100% no-repeat}
 /* Reactions that float up from a click, as in a live stream (cursor.js) */
 .reaction{position:fixed;z-index:210;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none;background:url(../../assets/images/cursor/reactions.webp) 0 0/400% 100% no-repeat}
-@media print{.bough,.reaction,.petals{display:none}}
+@media print{.bough,.reaction,.cursor-badge,.petals{display:none}}
 
 /* Let the branch rise above this section, and keep the tag clear of the headline on tablets. */
 .section-pad.capabilities{overflow:visible}
