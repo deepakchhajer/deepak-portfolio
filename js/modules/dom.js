@@ -11,7 +11,7 @@ export const el = (tag, { className, ...props } = {}, ...children) => {
   return node;
 };
 
-/** Decided once in boot.js, from the visitor's choice or the device setting. */
+/** Set in boot.js for every visitor. */
 export const motionAllowed = () => document.documentElement.classList.contains('motion');
 
 /** Run a callback at most once per frame. */

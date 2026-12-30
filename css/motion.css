@@ -1,5 +1,5 @@
 /* Motion layer. Loaded after styles.css.
-   html.motion is set by js/boot.js: the visitor’s own choice first, otherwise the device setting. */
+   html.motion is always set by js/boot.js; without JavaScript the page stays still. */
 :root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-pop:cubic-bezier(.2,1.3,.35,1)}
 
 .section-pad.reveal,.section-pad.reveal.is-visible{filter:none}

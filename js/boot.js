@@ -1,11 +1,7 @@
 // Runs before first paint. Kept tiny and separate so no inline script is needed.
-// html.motion switches every animation on. The visitor's own choice wins; otherwise the device setting decides.
+// html.motion switches every animation on. It is always added: animation is a permanent part of this site.
 (() => {
   const root = document.documentElement;
-  let choice = null;
-  try { choice = localStorage.getItem('motion'); } catch { /* Storage can be blocked. */ }
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (choice ? choice === 'off' : calm) return;
   root.classList.add('motion');
   try {
     if (!location.hash && !sessionStorage.getItem('intro')) {
