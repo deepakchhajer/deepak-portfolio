@@ -1,0 +1,17 @@
+/* Paper-and-sky theme. Loaded last: owns colour, type and layout.
+   styles.css = base structure, motion.css = animation. */
+@font-face{font-family:"Mona Sans";src:url(../../assets/fonts/mona-sans-latin.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--bg:#f7f4ec;--panel:#fff;--ink:#212326;--muted:#5a5f66;--line:#21232624;--blue:#0866b8;--lime:#c8ff2e;--deep:#06262d;--shadow:#1f23261f;--display:"Mona Sans",Arial,Helvetica,sans-serif;--sans:var(--display);--mono:var(--display)}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--display)}
+body:before{display:none}
+main{color:var(--ink)}
+
+/* Running paper grid */
+.sky{background:var(--bg)}
+.sky-grid{background-image:linear-gradient(#8fbcd44d 1px,transparent 1px),linear-gradient(90deg,#8fbcd44d 1px,transparent 1px)}
+.sky-a{background:radial-gradient(closest-side,#bfe0f24d,transparent)}.sky-b{background:radial-gradient(closest-side,#ffe3a640,transparent)}.sky-c{background:radial-gradient(closest-side,#d9f2c44d,transparent)}
+.section-pad,.section-pad.about,.section-pad.capabilities,.section-pad.work,.section-pad.skills,.section-pad.workflow,.section-pad.research,.section-pad.credentials,.section-pad.faq{background:none}
+.section-pad{padding-block:clamp(70px,9vw,118px)}
+.section-pad.reveal:before,.capabilities:after,.capabilities .section-heading:before{display:none}
+.scroll-progress span{background:linear-gradient(90deg,#0b74d1,#c8ff2e)}

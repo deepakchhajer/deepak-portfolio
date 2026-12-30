@@ -1,0 +1,88 @@
+/* Motion layer. Loaded after styles.css.
+   html.motion is set in <head> only when the visitor has not asked for reduced motion. */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-pop:cubic-bezier(.2,1.3,.35,1)}
+
+.section-pad.reveal,.section-pad.reveal.is-visible{filter:none}
+
+/* ---------- Calm running background ---------- */
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;display:block}
+.sky-grid{inset:-120px;background-image:linear-gradient(#a8d5f212 1px,transparent 1px),linear-gradient(90deg,#a8d5f212 1px,transparent 1px);background-size:120px 120px}
+.sky-glow{width:78vmax;height:78vmax;border-radius:50%}
+.sky-a{left:-28vmax;top:-30vmax;background:radial-gradient(closest-side,#2b8fd04d,transparent)}
+.sky-b{right:-30vmax;top:4vmax;background:radial-gradient(closest-side,#7a55c942,transparent)}
+.sky-c{left:12vmax;bottom:-46vmax;background:radial-gradient(closest-side,#22b7b538,transparent)}
+
+/* ---------- Button shine ---------- */
+.button,.site-nav .nav-cta,.filter-button{position:relative;overflow:hidden}
+.button-primary{box-shadow:inset 0 1px #ffffffb3,inset 0 -8px 16px #0b6f8f38,0 10px 28px #65e2f333}
+.button:after,.site-nav .nav-cta:after,.filter-button:after{content:"";position:absolute;inset:-20% auto -20% 0;width:42%;background:linear-gradient(90deg,transparent,#ffffff5e,transparent);transform:translateX(-170%) skewX(-20deg);transition:none;pointer-events:none}
+.button-primary:after{background:linear-gradient(90deg,transparent,#fffffff2,transparent)}
+.button-primary:hover:after,.button-primary:focus-visible:after{left:0}
+
+/* ---------- Intro and section cuts (hidden unless used) ---------- */
+.intro-cut,.cut-wipe{position:fixed;inset:0;z-index:200;pointer-events:none;display:none;overflow:hidden}
+.sticker{position:absolute;left:50%;top:50%;padding:.24em .62em .3em;border:2px solid #07182d;border-radius:.62em;font:800 clamp(38px,8vw,92px)/1 var(--display);letter-spacing:-.03em;color:#07182d;white-space:nowrap;box-shadow:8px 10px 0 #020b1766}
+.cut-wipe b{position:absolute;inset:0;transform:translateY(101%)}
+.cut-wipe b:nth-child(1){background:#ff895f}.cut-wipe b:nth-child(2){background:#c8f36b}.cut-wipe b:nth-child(3){background:#0e2745}
+.cut-wipe .sticker{background:#65e2f3;opacity:0;translate:-50% -50%;rotate:-5deg}
+
+/* Word masks used by heading reveals */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .07em .16em;margin:-.06em -.07em -.16em}
+.wi{display:inline-block}
+.keep{white-space:nowrap}
+
+@media(prefers-reduced-motion:no-preference){
+  .sky-grid{animation:grid-run 26s linear infinite}
+  .sky-a{animation:glow-a 34s ease-in-out infinite alternate}
+  .sky-b{animation:glow-b 42s ease-in-out infinite alternate}
+  .sky-c{animation:glow-c 38s ease-in-out infinite alternate}
+  .button-primary:after{animation:shine-idle 5.5s ease-in-out infinite}
+  .button:hover:after,.button:focus-visible:after,.nav-cta:hover:after,.filter-button:hover:after{animation:shine-once .75s var(--ease-out)}
+  .button{transition:translate .35s var(--ease-out),background-color .25s,color .25s,border-color .25s,box-shadow .25s;translate:var(--mx,0) var(--my,0)}
+  .button:active{scale:.96}
+}
+@keyframes grid-run{to{transform:translate3d(120px,120px,0)}}
+@keyframes glow-a{to{transform:translate3d(26vmax,16vmax,0)}}
+@keyframes glow-b{to{transform:translate3d(-24vmax,20vmax,0)}}
+@keyframes glow-c{to{transform:translate3d(20vmax,-18vmax,0)}}
+@keyframes shine-idle{0%,72%{transform:translateX(-170%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
+@keyframes shine-once{from{transform:translateX(-170%) skewX(-20deg)}to{transform:translateX(330%) skewX(-20deg)}}
+
+/* ---------- Scroll reveals ---------- */
+html.motion .section-pad.reveal:not(.is-visible){opacity:1;transform:none;filter:none}
+html.motion .section-pad.reveal{transition:none}
+.motion [data-cut]:not(.cut-on){opacity:0}
+.motion [data-cut=pop].cut-on{animation:cut-pop .75s var(--ease-pop) backwards;animation-delay:var(--d,0ms)}
+.motion [data-cut=wipe].cut-on{animation:cut-wipe .95s var(--ease-out) backwards;animation-delay:var(--d,0ms)}
+.motion .gallery-grid .gallery-card[data-cut=pop].cut-on{animation:cut-pop .7s var(--ease-pop) backwards;animation-delay:var(--d,0ms)}
+.motion [data-split] .wi{transform:translateY(118%) rotate(7deg);transform-origin:0 100%}
+.motion [data-split].cut-on .wi{transform:none;transition:transform .85s var(--ease-out);transition-delay:calc(var(--n)*55ms)}
+@keyframes cut-pop{from{opacity:0;translate:0 54px;rotate:var(--r,2.5deg);scale:.93}45%{opacity:1}}
+@keyframes cut-wipe{from{clip-path:inset(0 100% 0 0);translate:-22px 0}to{clip-path:inset(-60px)}}
+
+/* Clipped-photo tilt at rest, straightens on hover */
+@media(min-width:721px){
+  .gallery-card{rotate:-1.1deg;transition:rotate .35s var(--ease-out),transform .35s var(--ease-out),box-shadow .3s,border-color .3s}
+  .gallery-card:nth-child(even){rotate:1.2deg}.gallery-card:nth-child(3n){rotate:-.5deg}
+  .gallery-card:hover,.gallery-card:focus-visible{rotate:0deg}
+}
+/* ---------- Intro: three hard cuts, then lift ---------- */
+.intro .intro-cut{display:block;background:#07182d;animation:intro-lift .55s .98s cubic-bezier(.76,0,.24,1) both}
+.intro-cut .sticker{opacity:0;translate:-50% -50%}
+.intro .intro-cut .sticker{animation:intro-word .3s forwards}
+.intro-cut .sticker:nth-child(1){background:#65e2f3;rotate:-6deg}
+.intro-cut .sticker:nth-child(2){background:#c8f36b;rotate:4deg}
+.intro-cut .sticker:nth-child(3){background:#ff895f;rotate:-3deg}
+.intro .intro-cut .sticker:nth-child(1){animation-delay:.06s}
+.intro .intro-cut .sticker:nth-child(2){animation-delay:.36s}
+.intro .intro-cut .sticker:nth-child(3){animation-delay:.66s;animation-name:intro-last;animation-duration:.8s}
+.intro .hero-text>*{animation-delay:1.12s}.intro .hero-text>h1{animation-delay:1.18s}.intro .hero-text>.hero-roleline{animation-delay:1.27s}.intro .hero-text>.hero-lede{animation-delay:1.34s}.intro .hero-text>.hero-actions{animation-delay:1.42s}.intro .hero-text>.hero-role{animation-delay:1.5s}.intro .hero-art{animation-delay:1.2s}
+@keyframes intro-word{0%{opacity:1;scale:.86}35%{scale:1.03}99%{opacity:1;scale:1}100%{opacity:0}}
+@keyframes intro-last{0%{opacity:1;scale:.86}14%{scale:1.03}30%,100%{opacity:1;scale:1}}
+@keyframes intro-lift{to{transform:translateY(-101%);visibility:hidden}}
+
+@media print{.motion [data-cut]{opacity:1!important}.motion [data-split] .wi{transform:none!important}.sky,.quick-dock,.intro-cut{display:none!important}}
+
+/* Lift the open thumbnail viewer above the header and dock so its close button is reachable */
+

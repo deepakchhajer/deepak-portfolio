@@ -1,0 +1,9 @@
+/* Contact */
+.contact{position:relative;overflow:hidden;min-height:min(100svh,820px);margin:0;padding-block:120px 170px;background:#5f93b1;color:#fff;isolation:isolate}
+.contact:before{display:none}.contact:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(0deg,#10240ea6,#10240e4d 45%,transparent 78%)}
+.contact>.section-top,.contact-layout{position:relative;z-index:2}.contact>.section-top{display:none}
+.contact-layout{display:block}.contact-title{position:relative;display:inline-block}
+.contact h2{font:800 clamp(62px,11vw,158px)/.86 var(--display);letter-spacing:-.055em;text-transform:uppercase;color:#fff;margin:0;text-shadow:0 5px 28px #14280f66}
+.contact .contact-content>.eyebrow{color:#fff;font-size:15px;margin-bottom:26px}.contact-content>p:not(.eyebrow){max-width:520px;margin-top:30px;color:#fff;font-size:18px;font-weight:500;line-height:1.5}
+.contact-email{color:#fff;border-color:#fff;font-weight:700}.contact-links a{background:#ffffff26;border:1px solid #ffffff80;color:#fff;font-weight:650;border-radius:9px;backdrop-filter:blur(8px)}.contact-links a:hover{background:#fff;color:var(--ink)}
+.site-footer{background:#f7f4ec;color:#4a4f56;border-color:var(--line);padding-bottom:112px}.site-footer .wordmark{color:var(--ink)}.site-footer a:hover{color:var(--blue)}
