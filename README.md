@@ -21,9 +21,10 @@ The site is designed for a repository root deployment: `index.html` is at the ro
 - `index.html` — accessible homepage, navigation, portfolio sections, project gallery and links.
 - `js/config.js` — **edit this** for booking days, times, length, email, or a Cal.com/Calendly link.
 - `js/boot.js` — runs before first paint (intro and reduced-motion choice). `js/app.js` — starts each feature independently.
-- `js/modules/` — one file per feature: navigation, gallery (filters), viewer (full-size images), reveal, section-cuts, pointer-effects, booking, plus shared `dom.js` and the pure `booking-links.js`.
-- `css/styles.css` — base structure. `css/motion.css` — animation. `css/theme/` — the look, loaded in order: foundation, hero, sections, contact, components, booking.
+- `js/modules/` — one file per feature: navigation, gallery (filters), viewer (full-size images), reveal, section-cuts, pointer-effects, petals (opening scene), cursor, booking, plus shared `dom.js` and the pure `booking-links.js`.
+- `css/styles.css` — base structure. `css/motion.css` — animation. `css/theme/` — the look, loaded in order: foundation, hero, sections, contact, components, booking, nature (sakura artwork and cursor).
 - `assets/images/scene/` — original rendered hills and clouds made for this site. `assets/fonts/` — Mona Sans (SIL Open Font License, included).
+- `assets/images/nature/` — original sakura tree, branches and petals made for this site. `assets/images/cursor/` — the play-button pointer.
 - `assets/images/profile.webp` — optimized profile portrait used by the homepage.
 - `assets/projects/previews/` — optimized WebP previews generated from supplied academic project artwork; `*-large.webp` files open in the viewer.
 - `assets/certificates/previews/` — web copies of the four public certificates.
