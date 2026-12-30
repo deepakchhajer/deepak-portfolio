@@ -1,6 +1,6 @@
 import { $ } from './dom.js';
 
-const TRACK = 'assets/audio/calm-hills.mp3', LEVEL = 0.4, KEY = 'music';
+const TRACK = 'assets/audio/calm-hills.mp3?v=2', LEVEL = 0.35, KEY = 'music';
 // Browsers never allow sound before a visitor interacts, so music begins softly with their first click.
 // Set this to false to keep it off until someone presses the music button.
 const START_ON_FIRST_CLICK = true;
