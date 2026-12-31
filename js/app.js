@@ -11,9 +11,10 @@ import { initMusic } from './modules/music.js';
 import { initBooking } from './modules/booking.js';
 import { initFooter } from './modules/footer.js';
 import { initSkySwitch } from './modules/sky-switch.js';
+import { initSoundSwitch } from './modules/sound-switch.js';
 import { initPage } from './modules/page.js';
 
-for (const start of [initPage, initNavigation, initGallery, initProjects, initViewer, initReveal, initSectionCuts, initPointerEffects, initCursor, initMusic, initBooking, initFooter, initSkySwitch]) {
+for (const start of [initPage, initNavigation, initGallery, initProjects, initViewer, initReveal, initSectionCuts, initPointerEffects, initCursor, initMusic, initBooking, initFooter, initSkySwitch, initSoundSwitch]) {
   try { start(); } catch (error) { console.error(`${start.name} failed`, error); }
 }
 

@@ -1,5 +1,5 @@
-// Rain, wind and a crackling fire, made in the browser from noise: nothing to download, and it never repeats.
-const LEVELS = { rain: 0.02, wind: 0.05, fire: 0.05 };
+// Wind and a crackling fire, made in the browser from noise: nothing to download, and it never repeats.
+const LEVELS = { wind: 0.05, fire: 0.05 };
 
 /** Returns { set([names]), pause(), resume() }, or null where the browser cannot make sound this way. */
 export function createAmbience() {
@@ -33,10 +33,6 @@ export function createAmbience() {
     return gain;
   };
   const make = {
-    rain(out) {
-      play(noise, [['highpass', 900], ['lowpass', 6500]], 0.7, out);
-      play(noise, [['lowpass', 420]], 0.6, out);
-    },
     wind(out) {
       const gust = play(noise, [['bandpass', 330, 0.8], ['lowpass', 900]], 0.7, out);
       for (const [speed, depth] of [[0.07, 0.35], [0.19, 0.2]]) { // It swells and dies down.

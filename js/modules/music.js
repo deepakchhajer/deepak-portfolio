@@ -1,6 +1,7 @@
 import { $ } from './dom.js';
 import { sky, onSkyChange } from './sky.js';
 import { createAmbience } from './ambience.js';
+import { recording } from './recordings.js';
 
 const FOLDER = 'assets/audio/', LEVEL = 0.35, KEY = 'music';
 // One tune for each time of day in fair weather, and one for when it is cloudy or raining.
@@ -23,7 +24,7 @@ const tuneNow = () => {
 };
 const soundsNow = () => {
   const { time, weather } = sky();
-  return [time === 'night' && 'fire', weather === 'rain' && 'rain', weather === 'windy' && 'wind'].filter(Boolean);
+  return [time === 'night' && 'fire', weather === 'windy' && 'wind'].filter(Boolean);
 };
 
 /** Calm music and sounds that suit the sky, with an on/off button. The visitor's choice is remembered. */
@@ -47,6 +48,7 @@ export function initMusic() {
       done?.();
     }, 50));
   };
+  const rainNow = () => recording('rain').want('music', on && sky().weather === 'rain'); // Rainy weather brings the real rain with the music.
   const play = async () => {
     if (tune !== tuneNow()) { // Nothing is downloaded until music is wanted. The tune before this one fades out.
       const before = audio;
@@ -59,6 +61,7 @@ export function initMusic() {
     const player = audio;
     on = true;
     show();
+    rainNow();
     try {
       ambience ??= createAmbience();
       ambience?.resume().catch(() => {});
@@ -71,6 +74,7 @@ export function initMusic() {
       if (player !== audio) return; // Another tune has taken over.
       on = false;
       ambience?.set([]);
+      rainNow();
       show();
     }
   };
@@ -78,6 +82,7 @@ export function initMusic() {
     const player = audio;
     on = false;
     show();
+    rainNow();
     ambience?.set([]);
     fade(player, 0, () => {
       player.pause();
