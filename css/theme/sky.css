@@ -1,0 +1,58 @@
+/* The sky by time of day and weather: html[data-time] and html[data-weather], set in boot.js. Loaded after nature.css. */
+.stars,.orb,.rays,.overcast,.scene:before,.scene:after{position:absolute;pointer-events:none}
+.stars,.orb,.rays,.overcast{display:none}
+.rain{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}.contact .rain{z-index:1}
+
+/* Morning: a pale sun over misty hills */
+[data-time=morning] .scene{background:linear-gradient(#5c88b8,#94aecb 24%,#eec4ab 46%,#fadfc2 62%)}
+[data-time=morning] .hills{background-image:url(../../assets/images/sky/hills-morning.webp)}
+[data-time=morning] .cloud{filter:sepia(.42) saturate(1.5) hue-rotate(-18deg) brightness(1.05)}
+[data-time=morning] .orb{left:65%;background:radial-gradient(circle,#fffbe9 0 42%,#ffe6a6 60%,#ffd98a);box-shadow:0 0 60px 26px #ffe9b38c,0 0 180px 90px #ffd9964d}
+[data-time=morning] .rays{left:65%;opacity:.42}
+
+/* Evening: the sun goes down behind the hills and its rays sweep over them */
+[data-time=evening] .scene{background:linear-gradient(#3c3869,#7a4a7c 20%,#cf6a55 40%,#f59f56 55%,#ffd083 68%)}
+[data-time=evening] .hills{background-image:url(../../assets/images/sky/hills-evening.webp)}
+[data-time=evening] .cloud{filter:sepia(.75) saturate(2.6) hue-rotate(-32deg) brightness(.86)}
+[data-time=evening] .orb{left:26%;background:radial-gradient(circle,#fff6cf 0 38%,#ffd873 62%,#ffb84a);box-shadow:0 0 70px 34px #ffc765a6,0 0 240px 130px #ff9a4766}
+[data-time=evening] .rays{left:26%;opacity:.9}
+[data-time=evening] .scene:after{content:"";inset:0;background:radial-gradient(circle at 26% var(--horizon,36%),#ffb45c80,#ff8a4a2e 26%,transparent 52%)}
+
+:is([data-time=morning],[data-time=evening]) .orb{--size:clamp(62px,6.2vw,112px);display:block;top:calc(var(--horizon,38%) - var(--size)*1.42);width:var(--size);aspect-ratio:1;border-radius:50%;translate:-50% 0}
+:is([data-time=morning],[data-time=evening]) .rays{display:block;top:calc(var(--horizon,38%) - clamp(62px,6.2vw,112px)*.92);width:max(150vw,150vh);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ffdf9e00 0 5deg,#ffdf9e4d 8deg 10deg,#ffdf9e00 14deg 19deg,#ffdf9e36 21deg 22deg,#ffdf9e00 27deg 30deg);mask:radial-gradient(closest-side,#0000 3%,#000 9%,#0006 38%,#0000 74%)}
+:where(html.motion) .rays{animation:rays-turn 80s linear infinite}
+@keyframes rays-turn{from{rotate:0deg}to{rotate:-30deg}}
+
+/* Night: stars, a moon, and the campsite (camp.js) */
+[data-time=night] .scene{background:linear-gradient(#060b22,#0d1a40 34%,#1d3466 56%,#35568c 70%)}
+[data-time=night] .hills{background-image:url(../../assets/images/sky/hills-night.webp)}
+[data-time=night] .cloud{filter:brightness(.52) sepia(1) hue-rotate(186deg) saturate(1.7) brightness(.8);opacity:.6}
+[data-time=night] .stars{display:block;inset:0 0 34%;background:url(../../assets/images/sky/stars.webp) 50% 0/cover}
+/* The stars that twinkle: stars.js */
+.stars canvas{position:absolute;inset:0;width:100%;height:100%}
+[data-time=night] .orb{display:block;left:68%;top:9%;width:clamp(58px,6vw,108px);aspect-ratio:1;border-radius:50%;background:url(../../assets/images/sky/moon.webp) center/125% no-repeat;box-shadow:0 0 50px 16px #cfdcff47,0 0 170px 80px #8fb0ff2e}
+.hero-tree:not(.is-live){transition:filter .4s}[data-time=evening] .hero-tree:not(.is-live){filter:sepia(.35) saturate(1.3) brightness(.85)}[data-time=night] .hero-tree:not(.is-live){filter:brightness(.42) saturate(.7) hue-rotate(-20deg)}
+
+/* Clouds and rain */
+:is([data-weather=cloudy],[data-weather=rain]) .scene:before{content:"";inset:0;background:var(--murk,#7d929f);opacity:.5}
+:is([data-weather=cloudy],[data-weather=rain]) .overcast{display:block;left:0;top:-2%;height:clamp(250px,46%,460px);aspect-ratio:6400/502;background:url(../../assets/images/sky/overcast.webp) 0 0/25% 100%;opacity:.9}
+:where(html.motion) .overcast{animation:overcast 110s linear infinite}
+@keyframes overcast{to{transform:translateX(-25%)}}
+[data-time=morning]{--murk:#b3aeb0}[data-time=evening]{--murk:#6d5870}[data-time=night]{--murk:#0f1830}
+[data-time=morning] .overcast{filter:sepia(.28) saturate(1.2)}[data-time=evening] .overcast{filter:sepia(.6) saturate(1.9) hue-rotate(-38deg) brightness(.72)}[data-time=night] .overcast{filter:brightness(.42) sepia(1) hue-rotate(186deg) saturate(1.4) brightness(.62)}
+[data-weather=rain] .scene:before{opacity:.72}[data-weather=rain][data-time=day] .overcast{filter:brightness(.72)}
+[data-weather=cloudy] .hills{filter:brightness(.92) saturate(.85)}[data-weather=rain] .hills{filter:brightness(.78) saturate(.74)}
+:is([data-weather=cloudy],[data-weather=rain]) :is(.stars,.rays){opacity:.16}:is([data-weather=cloudy],[data-weather=rain]) .orb{opacity:.45}
+[data-weather=rain] :is(.orb,.rays,.stars){display:none}[data-weather=rain] .scene:after{opacity:.35}
+[data-weather=windy] .cloud-b{animation-duration:46s}[data-weather=windy] .cloud-c{animation-duration:62s}[data-weather=windy] .cloud-a{animation-duration:20s}[data-weather=windy] .overcast{animation-duration:40s}
+
+/* Grass by the contact section, in the same light */
+[data-time=morning] .meadow{filter:sepia(.18) brightness(1.02)}[data-time=evening] .meadow{filter:sepia(.45) saturate(1.45) hue-rotate(-14deg) brightness(.82)}[data-time=night] .meadow{filter:brightness(.36) saturate(.75) hue-rotate(38deg)}
+
+@media(max-width:700px){
+  /* Clear of the words */
+  [data-time=night] .hero .orb{left:44%;top:168px}[data-time=night] .contact .orb{left:78%;top:32px}
+  [data-time=morning] .hills{background-image:url(../../assets/images/sky/hills-morning-small.webp)}[data-time=evening] .hills{background-image:url(../../assets/images/sky/hills-evening-small.webp)}[data-time=night] .hills{background-image:url(../../assets/images/sky/hills-night-small.webp)}
+}
+::view-transition-group(root){animation-duration:1.4s}
+@media print{.rain{display:none}}

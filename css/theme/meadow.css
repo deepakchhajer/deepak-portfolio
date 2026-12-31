@@ -1,10 +1,33 @@
-/* Last section: the portrait with its cartoon version and the grass. Loaded after nature.css. */
-.character{position:absolute;z-index:1;right:max(1vw,calc(50vw - 660px));bottom:0;height:clamp(400px,66%,610px);aspect-ratio:860/970}
+/* Last section: grass along the bottom, and the small cartoon head beside the headline. Loaded after nature.css. */
+.character{position:absolute;z-index:3;left:53%;top:-.17em;height:.98em;aspect-ratio:768/880;font-size:clamp(62px,11vw,158px);transform-origin:50% 100%}
 .character img,.character canvas{display:block;width:100%;height:100%}
+:where(html.motion) .character{animation:head-bob 6s ease-in-out infinite alternate}
+@keyframes head-bob{from{translate:0 2px}to{translate:0 -4px}}
 .character canvas{position:absolute;inset:0}.character.is-live img{opacity:0}
+/* A tap on the head: a soft glow, a few sparkles and a greeting (greeting.js). No flash. */
+.hello{position:absolute;inset:-9%;z-index:2;padding:0;border:0;border-radius:44%;background:none;touch-action:manipulation}
+.halo{position:absolute;inset:-48%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--lime) 30%,#fff0);opacity:0;animation:glow 6.2s ease-in-out both}
+@keyframes glow{0%,100%{opacity:0;scale:.8}22%{opacity:.62;scale:1}50%{opacity:.42;scale:.95}76%{opacity:.55;scale:1}}
+.shine b{position:absolute;left:var(--x);top:var(--y);width:15%;aspect-ratio:1;pointer-events:none;background:#fff;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);opacity:0;animation:sparkle 2.6s ease-in-out var(--wait) both}
+@keyframes sparkle{0%,100%{opacity:0;scale:.3;rotate:-20deg}50%{opacity:.95;scale:1;rotate:20deg}}
+.shine b:nth-of-type(1){--x:-14%;--y:6%;--wait:.3s}.shine b:nth-of-type(2){--x:92%;--y:-6%;--wait:.9s;width:12%}.shine b:nth-of-type(3){--x:-20%;--y:58%;--wait:1.6s;width:11%}.shine b:nth-of-type(4){--x:38%;--y:-20%;--wait:2.3s;width:12%}.shine b:nth-of-type(5){--x:76%;--y:92%;--wait:1.2s;width:12%}
+.greeting{position:absolute;left:calc(100% + 15px);top:6%;z-index:2;width:max-content;max-width:250px;margin:0;padding:12px 18px 25px;border-radius:17px 17px 17px 5px;background:#fff;color:var(--ink);font:500 15px/1.35 var(--display);letter-spacing:-.01em;text-shadow:none;box-shadow:0 12px 30px #14202047;visibility:hidden;opacity:0;scale:.5;transform-origin:0 85%;transition:scale .34s var(--ease-pop,ease-out),opacity .2s,visibility .3s}
+.greeting:after{content:"";position:absolute;left:-9px;bottom:0;width:22px;height:18px;background:inherit;clip-path:polygon(41% 0,100% 100%,0 100%)}
+/* Three dots: which of the three lines this is. */
+.greeting:before{content:"";position:absolute;left:18px;bottom:11px;width:30px;height:6px;background:radial-gradient(circle,var(--blue) 2.6px,#fff0 3.1px) var(--dot,0) 0/10px 6px no-repeat,radial-gradient(circle,#21232633 2.1px,#fff0 2.6px) 0 0/10px 6px}.greeting[data-step="1"]{--dot:10px}.greeting[data-step="2"]{--dot:20px}
+.greeting strong{display:block;font-size:18px;font-weight:800;letter-spacing:-.025em}.greeting span{color:var(--muted)}
+.is-greeting .greeting{visibility:visible;opacity:1;scale:1}body:has(.is-greeting) .cursor-badge span{scale:0;opacity:0}
+.contact .tag{transition:opacity .25s}.is-greeting~.tag-3{opacity:0}
 .meadow{position:absolute;z-index:1;left:0;bottom:0;width:100%;height:190px;pointer-events:none}
-.contact .contact-layout{pointer-events:none}.contact .contact-layout :is(h2,p,a,button){pointer-events:auto}
-@media(max-width:1100px){.character{height:430px}}
-/* Too narrow to stand beside the text: stand below it. */
-@media(max-width:900px){.contact{padding-bottom:450px}.character{right:calc(50% - 186px);height:420px;bottom:0}.meadow{height:150px}}
+.contact .contact-layout{pointer-events:none}.contact .contact-layout :is(h2,p,a,button,.character){pointer-events:auto}
+/* Keep the tags clear of the head and of the text above and below them. */
+.contact .tag-3{left:84%;top:-20px}
+@media(min-width:721px) and (max-width:1100px){.contact .tag-5{right:-112px;bottom:4px}}
+@media(max-width:900px){.meadow{height:150px}}
+@media(max-width:600px){
+  /* Above the head, where there is room for it. */
+  .greeting{left:50%;top:auto;bottom:calc(100% + 11px);max-width:210px;padding:9px 14px 21px;border-radius:15px;font-size:13px;translate:-50% 0;transform-origin:50% 100%}.greeting strong{font-size:16px}.greeting:before{left:14px;bottom:9px}
+  .greeting:after{left:calc(50% - 8px);bottom:-8px;width:16px;height:10px;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .is-greeting~.tag-3{opacity:1}
+}
 @media print{.character,.meadow{display:none}}

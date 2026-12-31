@@ -1,5 +1,5 @@
 /* Header */
-.site-header{position:fixed;left:0;right:0;top:0;height:68px;background:#f7f4ece6;border-color:#21232614;box-shadow:none;transition:background .3s,border-color .3s}
+.site-header{position:fixed;left:0;right:0;top:0;height:68px;background:var(--bar);border-color:#21232614;box-shadow:none;transition:background .3s,border-color .3s}
 .wordmark{font-weight:800;color:var(--ink)}.wordmark span{color:var(--blue)}
 .site-nav{color:#3b3f45;font-weight:600}.site-nav a:hover,.site-nav a:focus-visible,.site-nav a.is-current{color:var(--blue)}
 .site-nav a:not(.nav-cta):after{background:var(--blue)}
@@ -13,7 +13,8 @@
 
 /* Landscape scene */
 .scene{position:absolute;inset:0;z-index:0;overflow:hidden;background:linear-gradient(#3f7196,#5f93b1 38%,#86b4c9 66%)}
-.scene img{position:absolute;left:0;bottom:0;width:100%;height:80%;object-fit:cover;object-position:50% 0}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:80%;background:url(../../assets/images/scene/hills.webp) 50% 0/cover no-repeat}
+@media(max-width:700px){.hills{background-image:url(../../assets/images/scene/hills-small.webp)}}
 .cloud{position:absolute;background:center/contain no-repeat;will-change:transform}
 .cloud-a{left:33%;top:0;width:clamp(330px,37vw,640px);aspect-ratio:900/760;background-image:url(../../assets/images/scene/cloud-tall.webp)}
 .cloud-b,.cloud-c{left:0;background-image:url(../../assets/images/scene/cloud-wide.webp);aspect-ratio:1000/430}
@@ -21,8 +22,8 @@
 .cloud-c{top:22%;width:clamp(130px,14vw,230px);opacity:.75;transform:translateX(9vw)}
 
   :where(html.motion) .cloud-a{animation:cloud-float 46s ease-in-out infinite alternate}
-  :where(html.motion) .cloud-b{animation:cloud-cross 120s linear -86s infinite}
-  :where(html.motion) .cloud-c{animation:cloud-cross 170s linear -40s infinite}
+  :where(html.motion) .cloud-b{animation:cloud-cross 120s linear -34s infinite reverse}
+  :where(html.motion) .cloud-c{animation:cloud-cross 170s linear -130s infinite reverse}
   :where(html.motion) .tag{animation:tag-bob 5.5s ease-in-out infinite alternate}:where(html.motion) .tag-2,:where(html.motion) .tag-4{animation-delay:-2.7s}
   :where(html.motion) .pupil{animation:look 6s ease-in-out infinite}
 
@@ -35,7 +36,7 @@
 .hero{display:grid;place-items:center;min-height:max(620px,100svh);padding:92px 24px 124px;background:#5f93b1;border:0;isolation:isolate;overflow:hidden;position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
 .hero:after{z-index:0;inset:0;background:radial-gradient(ellipse 62% 46% at 50% 56%,#10240e80,transparent 75%)}
 .hero-text{max-width:none;width:100%;display:grid;justify-items:center;text-align:center;color:#fff;text-shadow:0 1px 14px #14280f66}
-.name-pill{display:inline-flex;align-items:center;gap:12px;margin:0 0 clamp(18px,4vh,40px);padding:8px 18px 8px 9px;border:1px solid #ffffff5c;border-radius:14px;background:#3d5230a6;backdrop-filter:blur(10px);text-align:left;color:#fff}
+.name-pill{display:inline-flex;align-items:center;gap:12px;margin:0 0 clamp(18px,4vh,40px);padding:8px 18px 8px 9px;border:1px solid #ffffff5c;border-radius:14px;background:var(--pill);backdrop-filter:blur(10px);text-align:left;color:#fff}
 .name-pill img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dfe6ea}
 .name-pill strong{display:block;font-size:14px;line-height:1.25;text-transform:uppercase;letter-spacing:-.01em}
 .name-pill small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}.name-pill b{width:7px;height:7px;border-radius:50%;background:#4be06a}

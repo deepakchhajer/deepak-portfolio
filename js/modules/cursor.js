@@ -3,11 +3,11 @@ import { el, motionAllowed } from './dom.js';
 // The only places where the cursor grows a badge: [where, words, icon, colour]. Icons: 0 like, 1 play, 2 bell, 3 comment.
 const PLACES = [
   ['.gallery-card', 'View', 1, '#d81b33'],
-  ['.touchpoint-grid a', 'View', 0, '#c2255c'],
+  ['.frame', 'View', 0, '#c2255c'],
   ['.platform-grid article:has(.platform-youtube)', 'Publish', 1, '#d81b33'],
   ['.platform-grid article:has(.platform-instagram)', 'Engage', 0, '#c2255c'],
   ['.platform-grid article:has(.platform-discord)', 'Chat', 3, '#5b3fe0'],
-  ['.character', 'Tap me', 3, '#5b3fe0'],
+  ['.character', 'Say hi', 3, '#5b3fe0'],
   ['.contact [data-book]', 'Pick a time', 2, '#7a5200'],
 ];
 const LEAF = ['', 'Move me', 0, '#2f6b1f'];

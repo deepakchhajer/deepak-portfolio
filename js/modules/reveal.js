@@ -1,7 +1,7 @@
 import { $, $$, el, motionAllowed } from './dom.js';
 
-const POP = '.about-copy>p,.about-note,.capability-list article,.competency-band,.platform-grid article,.team-contribution,.case-copy,.freelance-strip,.metric-grid>div,.gallery-card,.academic-body,.touchpoint-grid li,.mini-projects article,.skill-groups>div,.workflow-steps article,.research-stat,.finding,.research-method,.education-list article,.credential-list article,.faq-list details';
-const WIPE = '.portrait-frame,.case-visual,.analytics-image,.academic-images';
+const POP = '.about-copy>p,.about-note,.capability-list article,.competency-band,.platform-grid article,.team-contribution,.case-copy,.freelance-strip,.metric-grid>div,.gallery-card,.project-text,.frames li,.project-pair article,.skill-groups>div,.workflow-steps article,.research-stat,.finding,.research-method,.education-list article,.credential-list article,.faq-list details';
+const WIPE = '.portrait-frame,.case-visual,.analytics-image';
 
 /** Split a heading into masked words, keeping its markup and accessible name. */
 function splitHeading(heading) {

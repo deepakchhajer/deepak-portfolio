@@ -11,6 +11,8 @@ export const el = (tag, { className, ...props } = {}, ...children) => {
   return node;
 };
 
+export const random = (min, max) => min + Math.random() * (max - min);
+
 /** Set in boot.js for every visitor. */
 export const motionAllowed = () => document.documentElement.classList.contains('motion');
 

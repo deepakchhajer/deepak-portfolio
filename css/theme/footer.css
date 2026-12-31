@@ -1,5 +1,5 @@
 /* Footer: continues from the grass into dark ground. Loaded last. */
-.site-footer{display:block;padding:0 0 118px;border:0;background:linear-gradient(#21390f,#0e1a09 70%);color:#dbe5cf;overflow:hidden;font-family:var(--display)}
+.site-footer{display:block;padding:0 0 118px;border:0;background:linear-gradient(var(--ground),var(--ground-low) 70%);color:var(--soil);overflow:hidden;font-family:var(--display)}
 .site-footer a{color:inherit;text-decoration:none}
 .footer-strip{overflow:hidden;background:var(--lime);color:#17240c;transform:rotate(-1.2deg) scale(1.03);margin:26px 0 0;box-shadow:0 10px 26px #0006}
 .footer-strip div{display:flex;width:max-content}
@@ -11,7 +11,7 @@
 .site-footer .footer-status,.site-footer .footer-clock{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:15px}.site-footer .footer-clock[hidden]{display:none}
 .footer-status i{width:9px;height:9px;border-radius:50%;background:#5ddb6a}
 .footer-clock time{color:#fff;font-weight:700}
-.footer-grid h2{margin:0 0 14px;color:#a9bd95;font:650 14px/1.2 var(--display);letter-spacing:0;text-transform:none}
+.footer-grid h2{margin:0 0 14px;color:var(--soil-soft);font:650 14px/1.2 var(--display);letter-spacing:0;text-transform:none}
 .footer-grid ul{margin:0;padding:0;list-style:none}
 .footer-grid li a{display:inline-block;padding:6px 0;color:#fff;font-size:16px;font-weight:600}
 .site-footer li a:hover{color:var(--lime);text-decoration:underline;text-underline-offset:4px}

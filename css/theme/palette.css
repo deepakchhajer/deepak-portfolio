@@ -1,0 +1,23 @@
+/* A calm colour theme for each time of day: header, page, branches, buttons and footer. html[data-time] is set in boot.js.
+   The day's colours are the starting values in foundation.css. The sky itself is in sky.css. Loaded last. */
+[data-time=morning]{--bg:#fdf3ee;--bar:#fdf3eee6;--top:#fbdcd8;--low:#e2ebf7;--grid:#e9b9b34d;--glow-a:#ffd2d64d;--glow-b:#ffe7b866;--glow-c:#cfe3fa66;
+  --blue:#a63862;--lime:#ffcdb2;--lime-a:#ffe3d3;--lime-b:#ffbd9b;--lime-low:#d9764a33;--label:#fde1e4;--pin:#e0668a;--calm:#f7b9c4;--pill:#5b5878a6;
+  --ground:#26381f;--ground-low:#16272c;--soil:#dce7e4;--soil-soft:#9fbcba}
+[data-time=evening]{--bg:#fdf0e1;--bar:#fdf0e1e6;--top:#fbd6bd;--low:#e9dcf0;--grid:#e3ab7f47;--glow-a:#ffc79a59;--glow-b:#ffdf9a66;--glow-c:#d9c3ee59;
+  --blue:#a3401a;--lime:#ffca6b;--lime-a:#ffe09a;--lime-b:#ffb545;--lime-low:#c4660033;--label:#fde2c6;--pin:#e8742f;--calm:#f4a981;--pill:#623a4ea6;
+  --ground:#2f2a10;--ground-low:#2b1226;--soil:#f0dfd6;--soil-soft:#cfa9a4}
+[data-time=night]{--bg:#e5eaf8;--bar:#e5eaf8e6;--top:#c9d4f1;--low:#dcd6f2;--grid:#93a5d64d;--glow-a:#b9c9f566;--glow-b:#d5c8f566;--glow-c:#bfe0ee66;
+  --blue:#423fa6;--lime:#bccdff;--lime-a:#dae4ff;--lime-b:#a7bdfd;--lime-low:#3f59b833;--label:#d9e1ff;--pin:#6674e6;--calm:#93a9ea;--pill:#1d2b55b3;
+  --ground:#0c1d18;--ground-low:#080e20;--soil:#d3dcf2;--soil-soft:#93a4cd}
+
+/* Branches: cherry blossom in the morning, green leaves by day, maple in the evening, wisteria at night */
+.bough-left{background-image:url(../../assets/images/nature/branch-day-left.webp)}.bough-right{background-image:url(../../assets/images/nature/branch-day-right.webp)}
+[data-time=morning] .bough-left{background-image:url(../../assets/images/nature/branch-morning-left.webp)}[data-time=morning] .bough-right{background-image:url(../../assets/images/nature/branch-morning-right.webp)}
+[data-time=evening] .bough-left{background-image:url(../../assets/images/nature/branch-evening-left.webp)}[data-time=evening] .bough-right{background-image:url(../../assets/images/nature/branch-evening-right.webp)}
+[data-time=night] .bough-left{background-image:url(../../assets/images/nature/branch-night-left.webp)}[data-time=night] .bough-right{background-image:url(../../assets/images/nature/branch-night-right.webp)}
+/* Every second pair further down the page leans to a neighbouring colour. */
+:is(.work,.workflow) .bough{--turn:24deg}:is(.skills,.research) .bough{--turn:-24deg}[data-time=evening] :is(.work,.workflow) .bough{--turn:-13deg}[data-time=evening] :is(.skills,.research) .bough{--turn:13deg}:is(.work,.skills,.workflow,.research) .bough{filter:hue-rotate(var(--turn))}
+/* Leaves that fall from the branches: cells of petals.webp (0-3 petals, 4-5 blossoms, 6-9 leaves). */
+.leaf-0{--cell:6}.leaf-1{--cell:8}.leaf-2{--cell:7}.leaf-3{--cell:9}
+:is([data-time=morning],[data-time=night]) .leaf-0{--cell:0}:is([data-time=morning],[data-time=night]) .leaf-1{--cell:1}:is([data-time=morning],[data-time=night]) .leaf-2{--cell:2}:is([data-time=morning],[data-time=night]) .leaf-3{--cell:3}
+.fall{--tint:hue-rotate(85deg) saturate(.75) brightness(1.15)}[data-time=evening] .fall,[data-time=morning] .fall{--tint:none}[data-time=night] .fall{--tint:hue-rotate(-78deg)}

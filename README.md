@@ -16,21 +16,37 @@ Open [http://localhost:8000](http://localhost:8000). Python 3 is sufficient; the
 
 The site is designed for a repository root deployment: `index.html` is at the root and all public assets use relative paths. In **Settings → Pages**, select the branch and `/(root)`. No server-side code or build process is required.
 
+## Sky and weather
+
+The scene follows the visitor’s own clock and time zone: morning (5:00–9:30), day (9:30–16:30), evening (16:30–19:00) and night, when the campsite appears. The weather (clear, cloudy, windy or rain) is **made up, not a forecast**: it is picked from the time zone, the date and the hour, changes every three hours, and knows the South Asian monsoon months. Nothing is looked up and no location is requested. The rules are in `js/boot.js`.
+
+The header, page, buttons, branches and footer change colour with it: blush in the morning, fresh green by day, amber in the evening, moonlit lavender at night. All of these colours are in `css/theme/palette.css`. A tap on the cartoon portrait makes it glow softly and say good morning, afternoon, evening or night by the visitor’s own clock; more taps bring the next line (`js/modules/greeting.js`).
+
+## Work that changes on every refresh
+
+Each refresh puts six other thumbnails in front, another academic piece in the large frame, and the rest in a new order; nothing repeats until everything has had its turn (`js/modules/mix.js`). What was shown is remembered in the browser tab only.
+
+- **New thumbnail:** put the picture in `assets/thumbnails/selected/` and a 720 by 405 copy with the same name in `assets/thumbnails/small/`, then add one line to `js/modules/thumbnails.js`.
+- **New academic piece:** copy one `<li data-piece=…>` in `index.html` and give it its own name; colours of the mat around it are in `css/theme/projects.css`.
+
+To see any scene, add it to the address: `http://localhost:8000/?time=night&weather=rain`. `time` is `morning`, `day`, `evening` or `night`; `weather` is `clear`, `cloudy`, `windy` or `rain`.
+
 ## Project structure
 
 - `index.html` — accessible homepage, navigation, portfolio sections, project gallery and links.
 - `js/config.js` — **edit this** for booking days, times, length, email, or a Cal.com/Calendly link.
-- `js/boot.js` — runs before first paint (switches animation on for everyone, and plays the intro once). `js/app.js` — starts each feature independently.
-- `js/modules/` — one file per feature: navigation, gallery (filters), viewer (full-size images), reveal, section-cuts, pointer-effects, petals (opening scene), meadow (waving grass and the shared `wind`), character (cartoon portrait that wipes away to the real photo, with character-head for its turning head), cursor, music, booking, footer (clock, large name), plus shared `dom.js` and the pure `booking-links.js`.
-- `css/styles.css` — base structure. `css/motion.css` — animation. `css/theme/` — the look, loaded in order: foundation, hero, sections, contact, components, booking, nature (sakura artwork and cursor), meadow (portrait and grass), footer.
+- `js/boot.js` — runs before first paint (switches animation on for everyone, and plays the intro once). `js/app.js` — starts each feature independently, and loads the moving scenery separately.
+- `js/modules/` — one file per feature: navigation, gallery (thumbnails, filters and “show more”; the list is in thumbnails), projects (academic designs), mix (a new order on every refresh), viewer (full-size images), reveal, section-cuts, pointer-effects, sky (which time of day and weather it is), garden (the opening scene, drawn from back to front on one canvas, with its parts in tree, petals and camp), fire (the flames of the campsite), stars (the ones that twinkle), rain, wind (one wind for the whole page), boughs (branches at the page edges, and the leaves that fall from them), meadow (grass by the contact section), character (small cartoon head beside “Let’s connect” that looks at the pointer, drawn by character-head), greeting (what it says when it is clicked), cursor, music, ambience (sounds of rain, wind and fire, made in the browser), booking, footer (clock, large name), plus shared `dom.js` and the pure `booking-links.js`.
+- `css/styles.css` — base structure. `css/motion.css` — animation. `css/theme/` — the look, loaded in order: foundation, hero, sections, contact, components, booking, nature (sakura artwork and cursor), sky (time of day and weather), meadow (portrait, greeting and grass), footer, projects (academic designs), palette (colours for each time of day).
 - `assets/images/scene/` — original rendered hills and clouds made for this site. `assets/fonts/` — Mona Sans (SIL Open Font License, included).
-- `assets/images/nature/` — original sakura tree, branches and petals made for this site. `assets/images/cursor/` — the comment and like pointers, and the click reactions. `assets/audio/calm-hills.mp3` — original ambient music made for this site (`js/modules/music.js`; set `START_ON_FIRST_CLICK` to `false` there to keep it off until asked).
-- `assets/images/character/` — the portrait by the contact section: `still.webp` (shown first), `photo.webp` (cut out of the portrait photo), `body.webp` and `head.webp` (Deepak’s cartoon portrait, separated into parts; the pupils are in the corner of the head picture) and `eyes.webp` (where the eyelids open and close). `js/modules/character-head.js` turns the head with WebGL and `js/modules/character.js` puts them together.
+- `assets/images/nature/` — original sakura tree, petals and page-edge branches made for this site: cherry blossom (morning), green leaves (day), maple (evening) and wisteria (night). `assets/images/cursor/` — the comment and like pointers, and the click reactions. `assets/audio/` — original music made for this site: for each time of day one tune for fair weather and one for clouds or rain (`TUNES` in `js/modules/music.js`; set `START_ON_FIRST_CLICK` to `false` there to keep music off until asked).
+- `assets/images/sky/` — the hills at sunrise, sunset and night, the stars, the moon and the storm clouds. `assets/images/camp/` — the campsite at night: the van and the guitar player (24 frames), each once in moonlight and once in firelight. All original, made for this site.
+- `assets/images/character/` — the cartoon head by the contact section, made from Deepak’s own cartoon portrait: `still.webp` (shown first, and where WebGL is missing), `head.webp` (the head without its pupils, which are in the corner of the picture) and `eyes.webp` (the curves of the eyelids, and the skin of a closed lid).
 - `assets/images/profile.webp` — optimized profile portrait used by the homepage.
 - `assets/projects/previews/` — optimized WebP previews generated from supplied academic project artwork; `*-large.webp` files open in the viewer.
 - `assets/certificates/previews/` — web copies of the four public certificates.
 - `assets/images/social-preview.jpg` — the picture shown when the site link is shared. If the site address changes, update the canonical and `og:` links in `index.html`.
-- `assets/thumbnails/selected/` — 20 selected Ranger Gaming thumbnail copies, optimized WebP gallery images and selection manifest. These open in the viewer; the grid loads the 720px copies in `assets/thumbnails/small/`, so add both sizes (same file name) for a new thumbnail.
+- `assets/thumbnails/selected/` — 62 selected Ranger Gaming thumbnails as optimized WebP images, with a manifest of the first 20. These open in the viewer; the grid loads the 720px copies in `assets/thumbnails/small/`.
 - `assets/research/` — research paper and MediaCon 2026 presentation deck downloads.
 - `assets/resume/public/Deepak Chhajer_Amity Resume Latest with pfp.pdf` - current public resume file supplied by the user. The download buttons use this exact file; `deepak-chhajer-resume.pdf` remains as a compatibility URL for previously cached pages.
 - `assets/resume/` and `assets/certificates/` — supplied source documents. Keep private source files excluded from public deployment.

@@ -9,4 +9,40 @@
       root.classList.add('intro');
     }
   } catch { /* Storage can be blocked: skip the intro. */ }
+
+  // The sky follows the visitor's own clock and time zone: html[data-time] and html[data-weather].
+  // The weather is made up, not a forecast: nothing is looked up or sent anywhere. It is chosen from the time zone, the
+  // date and the hour, changes every three hours, and knows the rainy season in South Asia.
+  // To see any scene, add for example ?time=night&weather=rain to the address.
+  const BAR = { morning: '#7d9cbd', day: '#3f7196', evening: '#54416f', night: '#0b1533' }; // Colour of the browser's own bar on phones.
+  const WEATHERS = ['clear', 'cloudy', 'windy', 'rain'], asked = new URLSearchParams(location.search);
+  const luck = text => { // The same text always gives the same number, 0 to 1.
+    let mix = 2166136261;
+    for (const letter of text) mix = Math.imul(mix ^ letter.charCodeAt(0), 16777619);
+    mix = Math.imul(mix ^ (mix >>> 15), 2246822507);
+    mix = Math.imul(mix ^ (mix >>> 13), 3266489909);
+    return ((mix ^ (mix >>> 16)) >>> 0) / 4294967296;
+  };
+  const read = () => {
+    const now = new Date(), hour = now.getHours() + now.getMinutes() / 60, zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    const time = hour < 5 || hour >= 19 ? 'night' : hour < 9.5 ? 'morning' : hour < 16.5 ? 'day' : 'evening';
+    const monsoon = /Kolkata|Calcutta|Dhaka|Kathmandu|Katmandu|Colombo|Karachi/.test(zone), wet = monsoon ? (now.getMonth() > 4 && now.getMonth() < 9 ? 0.5 : 0.08) : 0.2;
+    const pick = luck(`${zone} ${now.toDateString()} ${Math.floor(hour / 3)}`), rest = (pick - wet) / (1 - wet);
+    const weather = pick < wet ? 'rain' : rest < 0.22 ? 'cloudy' : rest < 0.45 ? 'windy' : 'clear';
+    return { time: Object.hasOwn(BAR, asked.get('time')) ? asked.get('time') : time, weather: WEATHERS.includes(asked.get('weather')) ? asked.get('weather') : weather };
+  };
+  const show = () => {
+    const { time, weather } = read(), first = !root.dataset.time;
+    if (time === root.dataset.time && weather === root.dataset.weather) return;
+    const change = () => {
+      Object.assign(root.dataset, { time, weather });
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[time]);
+      if (!first) document.dispatchEvent(new Event('skychange'));
+    };
+    if (first || document.hidden || !document.startViewTransition) change();
+    else document.startViewTransition(change); // One sky fades into the next.
+  };
+  show();
+  setInterval(show, 30000);
+  document.addEventListener('visibilitychange', show);
 })();

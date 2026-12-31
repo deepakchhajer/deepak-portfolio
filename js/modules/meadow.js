@@ -1,10 +1,5 @@
 import { $, motionAllowed } from './dom.js';
-
-/** How far grass leans at a place and time (0 upright, 1 far over): slow gusts that travel, with a small flutter on top. */
-export const wind = (x, seconds) => 0.16
-  + 0.17 * Math.sin(x * 0.0045 - seconds * 1.1)
-  + 0.11 * Math.sin(x * 0.0115 - seconds * 1.9 + 1.3)
-  + 0.035 * Math.sin(x * 0.06 - seconds * 4.4);
+import { wind } from './wind.js';
 
 // Rows from back to front: [how high up the row stands, blade height, blade width, colours of the tips].
 const ROWS = [
