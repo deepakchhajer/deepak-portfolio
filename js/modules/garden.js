@@ -3,6 +3,7 @@ import { wind } from './wind.js';
 import { addTree } from './tree.js';
 import { addPetals } from './petals.js';
 import { addCamp } from './camp.js';
+import { addBirds } from './birds.js';
 import { skyLight, onSkyChange } from './sky.js';
 
 const CELL = 128; // petals.webp is one row of 128px cells: 0-3 petals, 4-5 blossoms, 6-9 leaves, 10-11 grass.
@@ -17,18 +18,21 @@ export function initGarden() {
   if (!pen || !hills) return;
   const sprites = new Image(), land = new Image(), layers = [];
   let sheet = sprites; // The sprites in the colour of the light.
-  let ridge = [], text = [], tufts = [], frame = 0, last = 0, seen = 0, strain = 0, pace = 15, scale = 1, visible = true, nextGust = 0;
+  let ridge = [], words = [], text = [], tufts = [], frame = 0, last = 0, seen = 0, strain = 0, pace = 15, scale = 1, visible = true, nextGust = 0;
 
   const garden = {
     hero, canvas, pen, moving: motionAllowed(), narrow: false, width: 0, height: 0,
     unit: 60, // The measure of the scene in pixels, the same as --u in nature.css.
     camp: null, tree: null, // Where they are: left, top, wide, high, and x, y of the middle. The campsite is there only at night.
+    sky: { top: 0, bottom: 0 }, // Open sky for the birds: below the menu, above the headline.
     gust: -400, // How far across the breeze is.
     pointer: { x: -999, y: -999, time: 0, busy: false },
     /** Top edge of the grass at this x. */
     grassTop: x => ridge[Math.max(0, Math.min(ridge.length - 1, Math.floor((x / garden.width) * ridge.length)))] + 16,
     /** Open grass, clear of the words, the buttons, the tree and the campsite. */
     free: (x, y) => text.every(area => x < area.left || x > area.right || y < area.top || y > area.bottom),
+    /** Is there something to read or press at this place? */
+    worded: (x, y) => words.some(area => x > area.left && x < area.right && y > area.top && y < area.bottom),
     /** Adds a tuft of grass. Layers may call it from `resize`. */
     plant: (x, y, size, { cell = 10 + (tufts.length % 2), alpha = 0.62, bend = 0 } = {}) => tufts.push({ x, y, size, cell, alpha, bend }),
     /** Draws one cell of petals.webp, turned and then squashed. (Setting the transform is much cheaper than save and restore.) */
@@ -154,7 +158,8 @@ export function initGarden() {
     garden.camp = place('.hero-camp', box);
     garden.tree = place('.hero-tree', box);
     garden.unit = garden.narrow ? Math.min(box.width * 0.123, 70) : Math.min(box.width * 0.0586, innerHeight * 0.104);
-    text = ['.hero-title', '.hero-roleline', '.hero-lede', '.hero-actions'].map(name => place(name, box)).filter(Boolean).map(area => grow(area, 14));
+    words = ['.hero-title', '.hero-roleline', '.hero-lede', '.hero-actions'].map(name => place(name, box)).filter(Boolean).map(area => grow(area, 14));
+    text = [...words];
     // The controls that stay on the screen, as they sit over the scene when the page is at the top.
     for (const control of $$('.quick-dock,.music-toggle')) text.push(grow(control.getBoundingClientRect(), 8));
     if (garden.tree) text.push({ left: garden.tree.left + garden.tree.wide * 0.12, right: garden.tree.right, top: garden.tree.top, bottom: garden.tree.top + garden.tree.high * 0.86 });
@@ -163,6 +168,7 @@ export function initGarden() {
     // The low sun stands just above the hills, and above the headline.
     const sun = $('.orb', hero), title = place('.hero-title', box);
     if (sun && title) hero.style.setProperty('--horizon', `${Math.round(Math.min(garden.grassTop(sun.offsetLeft) - 16, title.top))}px`);
+    garden.sky = { top: 68 + garden.unit * 0.35, bottom: (title?.top ?? box.height * 0.3) - 24 };
     tufts = [];
     for (const layer of layers) layer.resize?.(scale);
     tufts.sort((a, b) => a.y - b.y);
@@ -187,7 +193,7 @@ export function initGarden() {
   land.src = getComputedStyle(hills).backgroundImage.match(/url\("(.+?)"\)/)?.[1] ?? '';
   Promise.all([sprites.decode(), land.decode(), document.fonts.ready]).then(() => {
     // Each part starts on its own, so a fault in one leaves the others running.
-    for (const add of [addTree, addPetals, addCamp]) {
+    for (const add of [addTree, addPetals, addCamp, addBirds]) {
       try { layers.push(add(garden)); } catch (error) { console.error(`${add.name} failed`, error); }
     }
     tint();

@@ -24,6 +24,15 @@ void main(){
   gl_FragColor=color;
 }`;
 
+const breeze = garden => Math.exp(-(((garden.gust - garden.tree.x) / (garden.width * 0.22)) ** 2));
+
+/** How far the tree leans at a place in its picture, in parts of the picture: the same sum as in the shader above. */
+export const swayAt = (garden, x, y, now) => {
+  if (!garden.moving) return [0, 0];
+  const up = Math.max(0, Math.min(1, (0.92 - y) / 0.8)) ** 2, blow = windForce() * (0.55 + 0.45 * Math.sin(x * 3.2 + ((now / 1000) % 3600) * 1.15) + 1.2 * breeze(garden));
+  return [-0.024 * up * blow, 0.005 * up * blow];
+};
+
 /** The sakura tree waves in the wind. Without WebGL the picture sways as a whole (nature.css). */
 export function addTree(garden) {
   const holder = $('.hero-tree', garden.hero), canvas = document.createElement('canvas'), picture = new Image();
@@ -56,7 +65,7 @@ export function addTree(garden) {
   const draw = now => {
     if (!ready || !garden.tree) return;
     gl.uniform1f(places.time, (now / 1000) % 3600);
-    gl.uniform1f(places.gust, Math.exp(-(((garden.gust - garden.tree.x) / (garden.width * 0.22)) ** 2)));
+    gl.uniform1f(places.gust, breeze(garden));
     gl.uniform1f(places.force, windForce());
     gl.uniform3fv(places.light, skyLight());
     gl.drawArrays(gl.TRIANGLES, 0, 3);
