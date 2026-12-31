@@ -17,10 +17,9 @@
 .bough{position:absolute;z-index:-1;top:0;width:clamp(210px,27vw,600px);aspect-ratio:7/5;pointer-events:none;background:center/contain no-repeat}
 .bough-left{left:calc(50% - 53vw);transform-origin:0 30%}
 .bough-right{right:calc(50% - 53vw);transform-origin:100% 26%}
-.capabilities .bough{top:-120px}
-@media(max-width:1100px){.bough{top:-34px}.capabilities .bough{top:-84px}}
+@media(max-width:1100px){.bough{top:-34px}}
 main{overflow-x:clip}
-@media(max-width:720px){.bough,.capabilities .bough{top:-52px;width:50vw}}
+@media(max-width:720px){.bough{top:-52px;width:50vw}}
 
 :where(html.motion) .bough.is-near{animation:bough-sway 8s ease-in-out infinite alternate}:where(html.motion) .bough-right.is-near{animation-duration:9.5s}
 @keyframes bough-sway{from{transform:rotate(-1.5deg) skewX(-.5deg)}to{transform:rotate(1.9deg) skewX(.8deg)}}

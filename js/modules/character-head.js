@@ -8,7 +8,7 @@ uniform vec2 turn,gaze,shut; // Head turn in radians (right, up); how far the pu
 uniform float tilt;          // Head tilt in radians.
 // All places are pixels of the original drawing. The head picture starts at CORNER and has the two pupils in its own top left corner.
 const vec2 SIZE=vec2(${WIDTH}.,${HEIGHT}.),CORNER=vec2(238.,-40.),MIDDLE=vec2(618.,426.),CHIN=vec2(618.,775.);
-const vec2 LEFT=vec2(524.5,436.),RIGHT=vec2(716.,436.); // Where the pupils rest: the middle of each eye.
+const vec2 LEFT=vec2(521.,436.),RIGHT=vec2(719.5,436.); // Where the pupils rest: a touch outside the middle of each eye, which looks straight ahead.
 // The eye picture covers BOX. Its first 8 rows hold the curves of the lids; below them is the same place with the eyes painted over by skin, for a closed lid.
 const vec4 BOX=vec4(462.,392.,318.,82.);
 vec3 lids(float x){return texture2D(eyes,vec2((x-BOX.x)/BOX.z,4./90.)).rgb*70.+vec3(400.5,400.5,390.5);} // Heights of the upper lid, the lower lid and the top of the lashes.
@@ -37,7 +37,8 @@ void main(){
     float edge=mix(lid.x,lid.y+1.3,closed),drop=edge-lid.x;                              // The upper lid comes down to the lower one.
     float above=clamp((edge-p.y)/length(vec2(1.,mix(slope.x,slope.y,closed)))+.5,0.,1.);
     float open=(1.-above)*clamp((lid.y-p.y)/length(vec2(1.,slope.y))+.5,0.,1.);
-    vec2 pupil=p-(right?RIGHT:LEFT)-gaze+30.;
+    vec2 look=gaze;look.x*=(right?look.x<0.:look.x>0.)?.3:1.15;                         // A pupil hardly moves towards the nose: that would look cross-eyed.
+    vec2 pupil=p-(right?RIGHT:LEFT)-look+30.;
     if(pupil.x>1.&&pupil.y>1.&&pupil.x<59.&&pupil.y<59.){
       vec4 iris=pick(pupil+vec2(right?64.:0.,0.))*open;
       iris.rgb*=mix(.55,1.,smoothstep(-1.,8.,p.y-edge));                                 // Shade of the upper lid.

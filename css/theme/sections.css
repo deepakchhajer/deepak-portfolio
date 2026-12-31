@@ -95,9 +95,16 @@ body:has(.lightbox:not([hidden])) .quick-dock{visibility:hidden}.lightbox{color:
 #skills .tool-wall{margin-top:54px;padding:0;background:none;border:0;box-shadow:none}#skills .tool-wall:before,#skills .tool-wall:after{display:none}
 #skills .tool-wall-heading{display:block;text-align:center}#skills .tool-wall-heading>p:last-child{margin:8px auto 0;max-width:460px;color:var(--muted);font-size:15px}
 #skills .tool-grid{grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
-#skills .tool-card{min-height:0;padding:10px 2px;background:none;border:0;box-shadow:none;align-content:start}#skills .tool-card:before,#skills .tool-card:after,#skills .tool-cube:before,#skills .tool-cube:after,.tool-cube-side{display:none}
-#skills .tool-cube{width:78px;height:78px;margin-bottom:14px;border-radius:20px;border:0;background:linear-gradient(#fff,#eef1f4)!important;box-shadow:0 10px 20px #21232626,inset 0 1px #fff,0 0 0 1px #2123260d;transform:none;transition:translate .35s var(--ease-pop),scale .35s var(--ease-pop)}
-#skills .tool-card:hover .tool-cube{translate:0 -10px;scale:1.12;transform:none}
+#skills .tool-card{min-height:0;padding:10px 2px;background:none;border:0;box-shadow:none;align-content:start}#skills .tool-card:before,#skills .tool-card:after,#skills .tool-cube:before,.tool-cube-side{display:none}
+#skills .tool-cube{width:78px;height:78px;margin-bottom:14px;border-radius:20px;border:0;background:linear-gradient(#fff,#eef1f4)!important;box-shadow:0 10px 20px #21232626,inset 0 1px #fff,0 0 0 1px #2123260d;transform:none}
+/* Pointed at, a tile stands up in 3D on an edge of its own colour, and a band of light passes over it. */
+#skills .tool-card:hover{background:none;border-color:transparent;box-shadow:none}
+#skills .tool-cube{--edge:color-mix(in srgb,var(--tile) 62%,#fff);position:relative;transition:transform .5s var(--ease-pop),box-shadow .5s var(--ease-out)}
+#skills .tool-cube:after{content:"";display:block;position:absolute;inset:0;width:auto;height:auto;border:0;border-radius:inherit;transform:none;background:linear-gradient(110deg,#fff0 38%,color-mix(in srgb,var(--tile) 34%,#ffffffb3) 46%,#fff 50%,color-mix(in srgb,var(--tile) 34%,#ffffffb3) 54%,#fff0 62%) 130% 0/300% 100% no-repeat;pointer-events:none}
+#skills .tool-card:hover .tool-cube{transform:perspective(420px) translateY(-9px) rotateX(16deg) rotateY(-24deg) scale(1.12);box-shadow:inset 0 1px #fff,1px 1px 0 var(--edge),2px 2px 0 var(--edge),3px 3px 0 var(--edge),4px 4px 0 var(--edge),5px 5px 0 var(--edge),6px 6px 0 var(--edge),14px 20px 26px color-mix(in srgb,var(--tile) 32%,#fff0)}
+:where(html.motion) #skills .tool-card:hover .tool-cube:after{animation:tile-shine 1s cubic-bezier(.45,.1,.45,1) .1s both}
+@keyframes tile-shine{from{background-position:130% 0}to{background-position:-30% 0}}
+#skills .tool-logo-surface{transition:transform .5s var(--ease-pop)}#skills .tool-card:hover .tool-logo-surface{transform:translate(-2px,-3px) scale(1.08)}
 #skills .tool-logo-surface{width:54px;height:54px;border:0;background:none;box-shadow:none;transform:none;overflow:visible}#skills .tool-logo{width:40px;height:40px}
 #skills .tool-logo[alt="Wondershare Filmora brand mark"],#skills .tool-logo[alt="OpenAI brand mark for ChatGPT"]{filter:none}
 #skills .tool-logo-surface.logo-unavailable .tool-logo-fallback{background:none;color:var(--ink)}

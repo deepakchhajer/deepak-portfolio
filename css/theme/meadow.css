@@ -4,13 +4,11 @@
 :where(html.motion) .character{animation:head-bob 6s ease-in-out infinite alternate}
 @keyframes head-bob{from{translate:0 2px}to{translate:0 -4px}}
 .character canvas{position:absolute;inset:0}.character.is-live img{opacity:0}
-/* A tap on the head: a soft glow, a few sparkles and a greeting (greeting.js). No flash. */
-.hello{position:absolute;inset:-9%;z-index:2;padding:0;border:0;border-radius:44%;background:none;touch-action:manipulation}
-.halo{position:absolute;inset:-48%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--lime) 30%,#fff0);opacity:0;animation:glow 6.2s ease-in-out both}
-@keyframes glow{0%,100%{opacity:0;scale:.8}22%{opacity:.62;scale:1}50%{opacity:.42;scale:.95}76%{opacity:.55;scale:1}}
-.shine b{position:absolute;left:var(--x);top:var(--y);width:15%;aspect-ratio:1;pointer-events:none;background:#fff;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);opacity:0;animation:sparkle 2.6s ease-in-out var(--wait) both}
-@keyframes sparkle{0%,100%{opacity:0;scale:.3;rotate:-20deg}50%{opacity:.95;scale:1;rotate:20deg}}
-.shine b:nth-of-type(1){--x:-14%;--y:6%;--wait:.3s}.shine b:nth-of-type(2){--x:92%;--y:-6%;--wait:.9s;width:12%}.shine b:nth-of-type(3){--x:-20%;--y:58%;--wait:1.6s;width:11%}.shine b:nth-of-type(4){--x:38%;--y:-20%;--wait:2.3s;width:12%}.shine b:nth-of-type(5){--x:76%;--y:92%;--wait:1.2s;width:12%}
+/* The head shines the way the buttons do: one band of light passes over it. A tap also brings a greeting (greeting.js). */
+.hello{position:absolute;inset:-9%;z-index:2;padding:0;border:0;border-radius:44%;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sheen{position:absolute;inset:0;z-index:1;pointer-events:none;mask:url(../../assets/images/character/still.webp) center/100% 100% no-repeat}
+.sheen:after{content:"";position:absolute;inset:-20% auto -20% 0;width:42%;background:linear-gradient(90deg,#fff0,#ffffffb8,#fff0);transform:translateX(-170%) skewX(-20deg)}
+:where(html.motion) :is(.character:hover,.is-greeting) .sheen:after{animation:shine-once 1.15s cubic-bezier(.45,.1,.45,1)}
 .greeting{position:absolute;left:calc(100% + 15px);top:6%;z-index:2;width:max-content;max-width:250px;margin:0;padding:12px 18px 25px;border-radius:17px 17px 17px 5px;background:#fff;color:var(--ink);font:500 15px/1.35 var(--display);letter-spacing:-.01em;text-shadow:none;box-shadow:0 12px 30px #14202047;visibility:hidden;opacity:0;scale:.5;transform-origin:0 85%;transition:scale .34s var(--ease-pop,ease-out),opacity .2s,visibility .3s}
 .greeting:after{content:"";position:absolute;left:-9px;bottom:0;width:22px;height:18px;background:inherit;clip-path:polygon(41% 0,100% 100%,0 100%)}
 /* Three dots: which of the three lines this is. */

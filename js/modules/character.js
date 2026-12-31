@@ -3,8 +3,8 @@ import { createHead } from './character-head.js';
 import { initGreeting } from './greeting.js';
 
 const FOLDER = 'assets/images/character/';
-const TURN = [0.27, 0.15], GAZE = [9, 5]; // Furthest head turn in radians and pupil movement in pixels: sideways, up and down.
-const CLOSE = 70, HOLD = 40, OPEN = 130, HELLO = 1500; // Milliseconds.
+const TURN = [0.2, 0.12], GAZE = [7, 4]; // Furthest head turn in radians and pupil movement in pixels: sideways, up and down.
+const CLOSE = 70, HOLD = 40, OPEN = 130; // Milliseconds.
 const clamp = (value, low = -1, high = 1) => Math.max(low, Math.min(high, value));
 
 /** The small portrait beside "Let’s connect": a cartoon head that looks at the pointer and blinks now and then. Clicked or tapped, it shines and says hi (greeting.js). */
@@ -13,7 +13,7 @@ export function initCharacter() {
   if (!holder) return;
   if (!motionAllowed()) { initGreeting(holder); return; } // The still picture is already there.
   const view = document.createElement('canvas'), pen = view.getContext('2d'), face = new Image(), eyes = new Image(), look = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, eye = { x: 0, y: 0 };
-  let head = null, frame = 0, last = 0, visible = false, blinkAt = 0, pointerAt = -9999, glanceAt = 0, helloAt = -9999;
+  let head = null, frame = 0, last = 0, visible = false, blinkAt = 0, pointerAt = -9999, glanceAt = 0;
 
   /** How closed the eyes are, 0 to 1. */
   const lid = now => {
@@ -21,17 +21,16 @@ export function initCharacter() {
     return clamp(Math.min(t / CLOSE, 1 - (t - CLOSE - HOLD) / OPEN), 0, 1);
   };
   const draw = now => {
-    const happy = clamp(1 - (now - helloAt) / HELLO, 0, 1), blink = lid(now), breath = Math.sin(now / 900);
+    const blink = lid(now), breath = Math.sin(now / 900);
     const alive = head.draw({
       turnX: look.x * TURN[0], turnY: -look.y * TURN[1] + 0.012 * breath,
       gazeX: eye.x * GAZE[0], gazeY: eye.y * GAZE[1],
       shutLeft: blink, shutRight: blink,
-      tilt: look.x * 0.035 + Math.sin(now / 1300) * 0.014 + Math.sin(now / 150) * 0.045 * happy,
+      tilt: look.x * 0.035 + Math.sin(now / 1300) * 0.014,
     });
     // The head is drawn large and shown small, so its lines stay smooth.
     pen.clearRect(0, 0, view.width, view.height);
     if (alive) pen.drawImage(head.canvas, 0, 0, view.width, view.height);
-    view.style.translate = `0 ${(-Math.abs(Math.sin(now / 120)) * 3 * happy).toFixed(2)}%`;
     if (!alive) { // The graphics card dropped the picture: back to the still one.
       view.remove();
       holder.classList.remove('is-live');
@@ -71,8 +70,7 @@ export function initCharacter() {
   addEventListener('pointermove', watch, { passive: true });
   addEventListener('pointerdown', watch, { passive: true });
   initGreeting(holder, () => {
-    helloAt = performance.now();
-    blinkAt = helloAt + random(3200, 5400); // The eyes stay open while it shines.
+    blinkAt = performance.now() + random(3200, 5400); // The eyes stay open while it shines.
     goal.x = goal.y = 0; // Looks straight at the visitor.
   });
 

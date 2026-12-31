@@ -15,8 +15,8 @@
 [data-time=morning] .bough-left{background-image:url(../../assets/images/nature/branch-morning-left.webp)}[data-time=morning] .bough-right{background-image:url(../../assets/images/nature/branch-morning-right.webp)}
 [data-time=evening] .bough-left{background-image:url(../../assets/images/nature/branch-evening-left.webp)}[data-time=evening] .bough-right{background-image:url(../../assets/images/nature/branch-evening-right.webp)}
 [data-time=night] .bough-left{background-image:url(../../assets/images/nature/branch-night-left.webp)}[data-time=night] .bough-right{background-image:url(../../assets/images/nature/branch-night-right.webp)}
-/* Every second pair further down the page leans to a neighbouring colour. */
-:is(.work,.workflow) .bough{--turn:24deg}:is(.skills,.research) .bough{--turn:-24deg}[data-time=evening] :is(.work,.workflow) .bough{--turn:-13deg}[data-time=evening] :is(.skills,.research) .bough{--turn:13deg}:is(.work,.skills,.workflow,.research) .bough{filter:hue-rotate(var(--turn))}
+/* The second one leans to a neighbouring colour. */
+.skills .bough{filter:hue-rotate(-24deg)}[data-time=evening] .skills .bough{filter:hue-rotate(13deg)}
 /* Leaves that fall from the branches: cells of petals.webp (0-3 petals, 4-5 blossoms, 6-9 leaves). */
 .leaf-0{--cell:6}.leaf-1{--cell:8}.leaf-2{--cell:7}.leaf-3{--cell:9}
 :is([data-time=morning],[data-time=night]) .leaf-0{--cell:0}:is([data-time=morning],[data-time=night]) .leaf-1{--cell:1}:is([data-time=morning],[data-time=night]) .leaf-2{--cell:2}:is([data-time=morning],[data-time=night]) .leaf-3{--cell:3}

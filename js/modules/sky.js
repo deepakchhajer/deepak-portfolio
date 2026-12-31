@@ -12,9 +12,9 @@ export const skyLight = () => {
   const { time, weather } = sky();
   return LIGHT[time].map(part => part * GREY[weather]);
 };
-/** The hour on the visitor's clock, or one that suits the scene when the address asks for one, as in ?time=night. */
+/** The hour on the visitor's clock, or one that suits the scene when a time of day was chosen. */
 export const hourNow = () => {
-  const asked = new URLSearchParams(location.search).get('time'), usual = { morning: 8, day: 14, evening: 18, night: 21 };
-  return Object.hasOwn(usual, asked) ? usual[asked] : new Date().getHours();
+  const usual = { morning: 8, day: 14, evening: 18, night: 21 };
+  return usual[document.documentElement.dataset.choice] ?? new Date().getHours();
 };
 export const onSkyChange = callback => document.addEventListener('skychange', callback);

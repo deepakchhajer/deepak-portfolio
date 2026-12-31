@@ -20,7 +20,7 @@ The site is designed for a repository root deployment: `index.html` is at the ro
 
 The scene follows the visitor’s own clock and time zone: morning (5:00–9:30), day (9:30–16:30), evening (16:30–19:00) and night, when the campsite appears. The weather (clear, cloudy, windy or rain) is **made up, not a forecast**: it is picked from the time zone, the date and the hour, changes every three hours, and knows the South Asian monsoon months. Nothing is looked up and no location is requested. The rules are in `js/boot.js`.
 
-The header, page, buttons, branches and footer change colour with it: blush in the morning, fresh green by day, amber in the evening, moonlit lavender at night. All of these colours are in `css/theme/palette.css`. A tap on the cartoon portrait makes it glow softly and say good morning, afternoon, evening or night by the visitor’s own clock; more taps bring the next line (`js/modules/greeting.js`).
+The header, page, buttons, branches and footer change colour with it: blush in the morning, fresh green by day, amber in the evening, moonlit lavender at night. All of these colours are in `css/theme/palette.css`. A tap on the cartoon portrait makes it shine like the buttons and say good morning, afternoon, evening or night by the visitor’s own clock; more taps bring the next line (`js/modules/greeting.js`).
 
 ## Work that changes on every refresh
 
@@ -28,6 +28,8 @@ Each refresh puts six other thumbnails in front, another academic piece in the l
 
 - **New thumbnail:** put the picture in `assets/thumbnails/selected/` and a 720 by 405 copy with the same name in `assets/thumbnails/small/`, then add one line to `js/modules/thumbnails.js`.
 - **New academic piece:** copy one `<li data-piece=…>` in `index.html` and give it its own name; colours of the mat around it are in `css/theme/projects.css`.
+
+Visitors can switch the time of day with the buttons in the footer; “Auto” goes back to their own clock, and a choice lasts until the tab is closed (`js/modules/sky-switch.js`).
 
 To see any scene, add it to the address: `http://localhost:8000/?time=night&weather=rain`. `time` is `morning`, `day`, `evening` or `night`; `weather` is `clear`, `cloudy`, `windy` or `rain`.
 

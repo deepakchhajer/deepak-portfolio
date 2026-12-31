@@ -19,7 +19,7 @@ const LINES = [
 ];
 
 /**
- * A tap on the portrait makes it glow softly and say hi, with a greeting that suits the visitor's own clock.
+ * A tap on the portrait makes it shine like the buttons and say hi, with a greeting that suits the visitor's own clock.
  * More taps, on the portrait or on the bubble, bring the next line. It works on the still picture too.
  * `onHello` lets the moving head join in.
  */
@@ -27,12 +27,11 @@ export function initGreeting(holder, onHello) {
   const button = el('button', { className: 'hello', type: 'button', ariaLabel: 'Say hi to Deepak' });
   const bubble = el('p', { className: 'greeting' });
   bubble.setAttribute('role', 'status'); // Read out by screen readers.
-  let light = null, timer = 0, step = -1;
+  const shine = () => el('span', { className: 'sheen', ariaHidden: 'true' });
+  let light = shine(), timer = 0, step = -1;
 
   const close = () => {
     holder.classList.remove('is-greeting');
-    light?.remove();
-    light = null;
     step = -1;
   };
   const speak = () => {
@@ -40,10 +39,9 @@ export function initGreeting(holder, onHello) {
     const [title, words] = LINES[step](wordsFor(hourNow()));
     bubble.replaceChildren(el('strong', {}, title), el('span', {}, words));
     bubble.dataset.step = step;
-    if (!light) {
-      light = el('span', { className: 'shine', ariaHidden: 'true' }, el('i', { className: 'halo' }), ...Array.from({ length: 5 }, () => el('b')));
-      holder.prepend(light);
-    }
+    const fresh = shine(); // A new one starts the light again from the beginning.
+    light.replaceWith(fresh);
+    light = fresh;
     holder.classList.add('is-greeting');
     clearTimeout(timer);
     timer = setTimeout(close, STAY);
@@ -51,5 +49,5 @@ export function initGreeting(holder, onHello) {
   };
   button.addEventListener('click', speak);
   bubble.addEventListener('click', speak);
-  holder.append(button, bubble);
+  holder.append(light, button, bubble);
 }

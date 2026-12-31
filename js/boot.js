@@ -13,9 +13,13 @@
   // The sky follows the visitor's own clock and time zone: html[data-time] and html[data-weather].
   // The weather is made up, not a forecast: nothing is looked up or sent anywhere. It is chosen from the time zone, the
   // date and the hour, changes every three hours, and knows the rainy season in South Asia.
-  // To see any scene, add for example ?time=night&weather=rain to the address.
+  // To see any scene, add for example ?time=night&weather=rain to the address. The buttons in the footer (sky-switch.js) choose
+  // the time of day too: `skychoice` says which one, and html[data-choice] holds it. It lasts until the tab is closed.
   const BAR = { morning: '#7d9cbd', day: '#3f7196', evening: '#54416f', night: '#0b1533' }; // Colour of the browser's own bar on phones.
   const WEATHERS = ['clear', 'cloudy', 'windy', 'rain'], asked = new URLSearchParams(location.search);
+  let choice = asked.get('time');
+  try { choice ??= sessionStorage.getItem('sky'); } catch { /* Storage can be blocked: the clock decides. */ }
+  const choose = name => { root.dataset.choice = Object.hasOwn(BAR, name ?? '') ? name : 'auto'; };
   const luck = text => { // The same text always gives the same number, 0 to 1.
     let mix = 2166136261;
     for (const letter of text) mix = Math.imul(mix ^ letter.charCodeAt(0), 16777619);
@@ -29,7 +33,7 @@
     const monsoon = /Kolkata|Calcutta|Dhaka|Kathmandu|Katmandu|Colombo|Karachi/.test(zone), wet = monsoon ? (now.getMonth() > 4 && now.getMonth() < 9 ? 0.5 : 0.08) : 0.2;
     const pick = luck(`${zone} ${now.toDateString()} ${Math.floor(hour / 3)}`), rest = (pick - wet) / (1 - wet);
     const weather = pick < wet ? 'rain' : rest < 0.22 ? 'cloudy' : rest < 0.45 ? 'windy' : 'clear';
-    return { time: Object.hasOwn(BAR, asked.get('time')) ? asked.get('time') : time, weather: WEATHERS.includes(asked.get('weather')) ? asked.get('weather') : weather };
+    return { time: root.dataset.choice === 'auto' ? time : root.dataset.choice, weather: WEATHERS.includes(asked.get('weather')) ? asked.get('weather') : weather };
   };
   const show = () => {
     const { time, weather } = read(), first = !root.dataset.time;
@@ -42,7 +46,13 @@
     if (first || document.hidden || !document.startViewTransition) change();
     else document.startViewTransition(change); // One sky fades into the next.
   };
+  choose(choice);
   show();
+  document.addEventListener('skychoice', ({ detail }) => {
+    choose(detail);
+    try { sessionStorage.setItem('sky', root.dataset.choice); } catch { /* It still works, until the page is left. */ }
+    show();
+  });
   setInterval(show, 30000);
   document.addEventListener('visibilitychange', show);
 })();
