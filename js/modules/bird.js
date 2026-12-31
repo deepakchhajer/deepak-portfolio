@@ -61,9 +61,9 @@ export function addBird(garden) {
     const name = area('.name-pill'), title = area('.hero-title');
     if (!ready.has(branch) || !name || !title) return null;
     const upright = garden.width <= 720, wide = upright ? Math.min(300, garden.width * 0.667) : (garden.width - title.right) * 1.04;
-    const feet = upright ? title.top - 13 : title.top + title.high * 0.6, room = upright ? feet - name.bottom - 5 : 46;
+    const feet = upright ? title.top - 13 : title.top + title.high * 0.6, room = upright ? feet - name.bottom - 5 : 33;
     if (room < 30 || wide < 120) return null;
-    return { wide, high: wide * TWIG_SHAPE, left: garden.width - wide, top: feet - wide * TWIG_SHAPE * ON_TWIG[1], size: Math.min(66, room / 0.7) };
+    return { wide, high: wide * TWIG_SHAPE, left: garden.width - wide, top: feet - wide * TWIG_SHAPE * ON_TWIG[1], size: Math.min(46, room / 0.7) };
   };
 
   load(bird, BIRD);
@@ -79,7 +79,7 @@ export function addBird(garden) {
       const light = skyLight();
       twig = findTwig();
       wood = twig && inLight(branch, twig.wide * scale, twig.high * scale, light);
-      size = twig?.size ?? Math.max(44, garden.tree.wide * 0.165);
+      size = twig?.size ?? Math.max(32, garden.tree.wide * 0.115);
       const cell = Math.min(CELL, Math.round(size * scale));
       sheet = inLight(bird, cell * 3, cell, light);
     },
