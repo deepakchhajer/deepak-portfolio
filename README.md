@@ -31,7 +31,7 @@ Each refresh puts six other thumbnails in front, another academic piece in the l
 
 Visitors can switch the time of day with the buttons in the footer; “Auto” goes back to their own clock, and a choice lasts until the tab is closed (`js/modules/sky-switch.js`).
 
-One small blue bird sits on a branch of the opening tree: it looks around and blinks, and sleeps at night (`js/modules/bird.js`; original artwork in `assets/images/nature/bluebird.webp`). On phones the tree starts below the first screen, so the bird sits on a small branch above the headline (`perch.webp`).
+One small blue bird sits on a branch of the opening tree (`js/modules/bird.js`). It is a real mountain bluebird, cut out of the public domain photograph [Mountain bluebird (15138538662)](https://commons.wikimedia.org/wiki/File:Mountain_bluebird_(15138538662).jpg) by Yellowstone National Park (`assets/images/nature/bluebird-photo.webp`). It keeps still and only moves with the branch. On phones the tree starts below the first screen, so the bird sits on a small branch above the headline (`perch.webp`).
 
 To see any scene, add it to the address: `http://localhost:8000/?time=night&weather=rain`. `time` is `morning`, `day`, `evening` or `night`; `weather` is `clear`, `cloudy`, `windy` or `rain`.
 
