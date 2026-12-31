@@ -92,7 +92,7 @@ export function initMusic() {
 
   const firstClick = event => {
     // Leave the first click alone if it opens another tab or a file.
-    if (event.target.closest?.('.music-toggle,a[target="_blank"],a[download]')) return;
+    if (event.target.closest?.('.music-toggle,[data-sound],a[target="_blank"],a[download]')) return;
     document.removeEventListener('click', firstClick, true);
     if (!on) play();
   };

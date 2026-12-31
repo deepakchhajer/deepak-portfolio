@@ -32,7 +32,7 @@ function create(name) {
   };
   const update = () => {
     if (wishes.size && !document.hidden && !timer) {
-      if (!players.length) players = [0, 1].map(() => Object.assign(new Audio(`${FOLDER}${name}.mp3`), { volume: 0 }));
+      if (!players.length) players = [0, 1].map(() => Object.assign(new Audio(`${FOLDER}${name}.mp3?v=2`), { volume: 0 }));
       timer = setInterval(tick, 100);
       players[turn].play().catch(() => { // Blocked, or the file did not arrive.
         if (!timer || document.hidden) return;
