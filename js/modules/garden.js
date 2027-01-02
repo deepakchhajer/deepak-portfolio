@@ -3,6 +3,7 @@ import { wind } from './wind.js';
 import { addTree } from './tree.js';
 import { addPetals } from './petals.js';
 import { addCamp } from './camp.js';
+import { addRest } from './rest.js';
 import { addBird } from './bird.js';
 import { skyLight, onSkyChange } from './sky.js';
 
@@ -23,7 +24,7 @@ export function initGarden() {
   const garden = {
     hero, canvas, pen, moving: motionAllowed(), narrow: false, width: 0, height: 0,
     unit: 60, // The measure of the scene in pixels, the same as --u in nature.css.
-    camp: null, tree: null, // Where they are: left, top, wide, high, and x, y of the middle. The campsite is there only at night.
+    camp: null, rest: null, tree: null, // Where they are: left, top, wide, high, and x, y of the middle. The campsite is there only at night, the place to rest by day.
     gust: -400, // How far across the breeze is.
     pointer: { x: -999, y: -999, time: 0, busy: false },
     /** Top edge of the grass at this x. */
@@ -153,6 +154,7 @@ export function initGarden() {
     canvas.height = Math.round(box.height * scale);
     upright();
     garden.camp = place('.hero-camp', box);
+    garden.rest = place('.hero-rest', box);
     garden.tree = place('.hero-tree', box);
     garden.unit = garden.narrow ? Math.min(box.width * 0.123, 70) : Math.min(box.width * 0.0586, innerHeight * 0.104);
     text = ['.hero-title', '.hero-roleline', '.hero-lede', '.hero-actions'].map(name => place(name, box)).filter(Boolean).map(area => grow(area, 14));
@@ -160,6 +162,7 @@ export function initGarden() {
     for (const control of $$('.quick-dock,.music-toggle')) text.push(grow(control.getBoundingClientRect(), 8));
     if (garden.tree) text.push({ left: garden.tree.left + garden.tree.wide * 0.12, right: garden.tree.right, top: garden.tree.top, bottom: garden.tree.top + garden.tree.high * 0.86 });
     if (garden.camp) text.push({ left: garden.camp.left + garden.camp.wide * 0.02, right: garden.camp.left + garden.camp.wide * 0.89, top: garden.camp.top + garden.camp.high * 0.1, bottom: garden.camp.top + garden.camp.high * 0.88 });
+    if (garden.rest) text.push({ left: garden.rest.left, right: garden.rest.right, top: garden.rest.top - garden.rest.high * 0.05, bottom: garden.rest.top + garden.rest.high * 1.35 });
     readRidge(box);
     // The low sun stands just above the hills, and above the headline.
     const sun = $('.orb', hero), title = place('.hero-title', box);
@@ -188,7 +191,7 @@ export function initGarden() {
   land.src = getComputedStyle(hills).backgroundImage.match(/url\("(.+?)"\)/)?.[1] ?? '';
   Promise.all([sprites.decode(), land.decode(), document.fonts.ready]).then(() => {
     // Each part starts on its own, so a fault in one leaves the others running.
-    for (const add of [addTree, addPetals, addCamp, addBird]) {
+    for (const add of [addTree, addPetals, addCamp, addRest, addBird]) {
       try { layers.push(add(garden)); } catch (error) { console.error(`${add.name} failed`, error); }
     }
     tint();

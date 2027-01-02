@@ -4,6 +4,8 @@
 .hero{--u:min(5.86vw,10.4svh)}
 /* Marks where camp.js draws the campsite. It is there only at night. */
 .hero-camp{display:none;position:absolute;left:1.2vw;bottom:4.5%;width:calc(var(--u)*7);aspect-ratio:1520/780}[data-time=night] .hero-camp{display:block}
+/* Marks where rest.js draws somebody asleep in the tall grass. Only on a dry day. */
+.hero-rest{display:none;position:absolute;left:3vw;bottom:12%;width:calc(var(--u)*4);aspect-ratio:560/213}[data-time=day]:not([data-weather=rain]) .hero-rest{display:block}
 .hero-tree{position:absolute;right:-10.5vw;bottom:27%;width:clamp(260px,28vw,600px);aspect-ratio:1;background:url(../../assets/images/nature/sakura-tree.webp) center/contain no-repeat}
 .hero-tree.is-live{background:none}.hero-tree canvas{position:absolute;left:-6%;top:-6%;width:112%;height:112%}
 .garden{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
@@ -12,7 +14,7 @@
 /* Over the bird in the tree (bird.js): a place to click, hear it sing and see it hop. */
 .bird-spot{position:absolute;z-index:4;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.bird-spot[hidden]{display:none}.bird-spot:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* Narrow screens: the garden has its own strip of grass below the words. */
-@media(max-width:900px){.hero{--u:min(12.3vw,70px);padding-bottom:calc(var(--u)*7.6)}.hero-camp{left:1vw;bottom:calc(var(--u)*1.75);width:calc(var(--u)*7.7)}.hero-tree{right:-9vw;bottom:calc(var(--u)*3);width:calc(var(--u)*4.5)}}
+@media(max-width:900px){.hero{--u:min(12.3vw,70px);padding-bottom:calc(var(--u)*7.6)}.hero-camp{left:1vw;bottom:calc(var(--u)*1.75);width:calc(var(--u)*7.7)}.hero-rest{left:5vw;bottom:calc(var(--u)*2.3);width:calc(var(--u)*4.1)}.hero-tree{right:-9vw;bottom:calc(var(--u)*3);width:calc(var(--u)*4.5)}}
 
 /* Branches reaching in from the page edges, behind the content. Their pictures are in palette.css. */
 .section-pad{position:relative}
