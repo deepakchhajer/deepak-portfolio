@@ -56,7 +56,7 @@ To see any scene, add it to the address: `http://localhost:8000/?time=night&weat
 - `assets/resume/` and `assets/certificates/` — supplied source documents. Keep private source files excluded from public deployment.
 - `.gitignore` — excludes the original unredacted résumé and private account recovery-code file.
 
-The toolkit cards use recognizable product marks stored in `assets/logos/` (sourced from Simple Icons and the vidIQ brand assets), so they do not depend on an outside host. YouTube Analytics uses the YouTube mark because the analytics area is part of YouTube Studio; a small chart detail distinguishes the card without presenting it as a separate official logo.
+The toolkit cards use recognizable product marks stored in `assets/logos/` (sourced from Simple Icons, the vidIQ brand assets and, for Claude, the logo in Anthropic's own VS Code extension), so they do not depend on an outside host. YouTube Analytics uses the YouTube mark because the analytics area is part of YouTube Studio; a small chart detail distinguishes the card without presenting it as a separate official logo. The panel under the cards (`css/theme/claude.css`) shows three real jobs done with Claude: daily Discord posts, YouTube upload details and this website.
 
 ## Security
 
