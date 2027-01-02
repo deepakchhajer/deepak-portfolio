@@ -18,7 +18,7 @@ export function initGarden() {
   if (!pen || !hills) return;
   const sprites = new Image(), land = new Image(), layers = [];
   let sheet = sprites; // The sprites in the colour of the light.
-  let ridge = [], text = [], tufts = [], frame = 0, last = 0, seen = 0, strain = 0, pace = 15, scale = 1, visible = true, nextGust = 0;
+  let ridge = [], text = [], tufts = [], frame = 0, last = 0, seen = 0, strain = 0, pace = 15, scale = 1, visible = true, stale = false, nextGust = 0;
 
   const garden = {
     hero, canvas, pen, moving: motionAllowed(), narrow: false, width: 0, height: 0,
@@ -192,14 +192,18 @@ export function initGarden() {
       try { layers.push(add(garden)); } catch (error) { console.error(`${add.name} failed`, error); }
     }
     tint();
-    onSkyChange(() => {
+    const relight = () => {
+      stale = !visible; // Out of sight: wait until someone looks, so the page does not stop for it now.
+      if (stale) return;
       tint();
       resize();
-    });
+    };
+    onSkyChange(relight);
     nextGust = performance.now() + 2500;
     new ResizeObserver(resize).observe(hero);
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
+      if (visible && stale) relight();
       if (visible) run();
       else document.documentElement.classList.remove('on-petal');
     }).observe(hero);

@@ -18,7 +18,7 @@ The site is designed for a repository root deployment: `index.html` is at the ro
 
 ## Sky and weather
 
-The scene follows the visitor’s own clock and time zone: morning (5:00–9:30), day (9:30–16:30), evening (16:30–19:00) and night, when the campsite appears. The weather (clear, cloudy, windy or rain) is **made up, not a forecast**: rain has fixed hours on the visitor’s clock, 6–7 in the morning and, in South Asia’s rainy season (June to September), also 5–6 in the evening. The rest of the day is clear, windy or cloudy, chosen from the time zone and the date, and changes every three hours. Nothing is looked up and no location is requested. The rules are in `js/boot.js`.
+The scene follows the visitor’s own clock and time zone: morning (5:00–9:30), day (9:30–16:30), evening (16:30–19:00) and night, when the campsite appears. The weather (clear, cloudy, windy or rain) is **made up, not a forecast**: rain has fixed hours on the visitor’s clock, 6–7 in the morning and, in South Asia’s rainy season (June to September), also 5–6 in the evening. The rest of the day is clear, windy or cloudy, chosen from the time zone and the date, and changes every three hours. Nothing is looked up and no location is requested. The rules are in `js/boot.js`. “Show rain” in the footer (`js/modules/rain-switch.js`) starts or stops the rain until the tab is closed.
 
 The header, page, buttons, branches and footer change colour with it: blush in the morning, fresh green by day, amber in the evening, moonlit lavender at night. All of these colours are in `css/theme/palette.css`. A tap on the cartoon portrait makes it shine like the buttons and say good morning, afternoon, evening or night by the visitor’s own clock; more taps bring the next line (`js/modules/greeting.js`).
 
@@ -31,7 +31,7 @@ Each refresh puts six other thumbnails in front, another academic piece in the l
 
 Visitors can switch the time of day with the buttons in the footer; “Auto” goes back to their own clock, and a choice lasts until the tab is closed (`js/modules/sky-switch.js`).
 
-One small blue bird sits on a branch of the opening tree (`js/modules/bird.js`). It is a real mountain bluebird, cut out of the public domain photograph [Mountain bluebird (15138538662)](https://commons.wikimedia.org/wiki/File:Mountain_bluebird_(15138538662).jpg) by Yellowstone National Park (`assets/images/nature/bluebird-photo.webp`). It keeps still and only moves with the branch. On phones the tree starts below the first screen, so the bird sits on a small branch above the headline (`perch.webp`).
+One small blue bird sits on a branch of the opening tree (`js/modules/bird.js`). It is a real mountain bluebird, cut out of the public domain photograph [Mountain bluebird (15138538662)](https://commons.wikimedia.org/wiki/File:Mountain_bluebird_(15138538662).jpg) by Yellowstone National Park (`assets/images/nature/bluebird-poses.webp`: the same bird with its own head turned to different angles). It blinks and looks about. Each click or tap brings something else: it is shy and hides its beak in its feathers, sings (`assets/audio/bird-song.mp3`, a short phrase of `birds.mp3`), combs its feathers, or shakes them and hops round. On phones the tree starts below the first screen, so the bird sits on a small branch above the headline (`perch.webp`).
 
 To see any scene, add it to the address: `http://localhost:8000/?time=night&weather=rain`. `time` is `morning`, `day`, `evening` or `night`; `weather` is `clear`, `cloudy`, `windy` or `rain`.
 

@@ -62,11 +62,14 @@ export function initMusic() {
     on = true;
     show();
     rainNow();
-    try {
-      ambience ??= createAmbience();
-      ambience?.resume().catch(() => {});
-      ambience?.set(soundsNow());
-    } catch { ambience = null; } // Only the extra sounds are missing.
+    if (ambience || soundsNow().length) setTimeout(() => { // Making these sounds takes a moment: the click is answered first.
+      if (!on) return;
+      try {
+        ambience ??= createAmbience();
+        ambience?.resume().catch(() => {});
+        ambience?.set(soundsNow());
+      } catch { ambience = null; } // Only the extra sounds are missing.
+    }, 120);
     try {
       await player.play();
       if (on && player === audio) fade(player, LEVEL);
@@ -92,7 +95,7 @@ export function initMusic() {
 
   const firstClick = event => {
     // Leave the first click alone if it opens another tab or a file.
-    if (event.target.closest?.('.music-toggle,[data-sound],a[target="_blank"],a[download]')) return;
+    if (event.target.closest?.('.music-toggle,[data-sound],.bird-spot,a[target="_blank"],a[download]')) return;
     document.removeEventListener('click', firstClick, true);
     if (!on) play();
   };

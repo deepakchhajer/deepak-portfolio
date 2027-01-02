@@ -9,6 +9,8 @@
 .garden{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
 :where(html.motion) .hero-tree.is-simple{transform-origin:50% 92%;animation:tree-sway 5s ease-in-out infinite alternate}
 @keyframes tree-sway{from{transform:skewX(.4deg)}to{transform:skewX(2.2deg)}}
+/* Over the bird in the tree (bird.js): a place to click, hear it sing and see it hop. */
+.bird-spot{position:absolute;z-index:4;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.bird-spot[hidden]{display:none}.bird-spot:focus-visible{outline:3px solid #fff;outline-offset:2px}
 /* Narrow screens: the garden has its own strip of grass below the words. */
 @media(max-width:900px){.hero{--u:min(12.3vw,70px);padding-bottom:calc(var(--u)*7.6)}.hero-camp{left:1vw;bottom:calc(var(--u)*1.75);width:calc(var(--u)*7.7)}.hero-tree{right:-9vw;bottom:calc(var(--u)*3);width:calc(var(--u)*4.5)}}
 
